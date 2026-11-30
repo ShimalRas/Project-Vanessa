@@ -243,3 +243,42 @@ status request coalescing and bounded replay memory. Verified installed Ollama
 0.40.15 and ran isolated Flash Attention/f16/Q8/Q4 experiments; experimental KV
 precision remains disabled as an automatic default. See
 [the actual performance report](performance-v071.md) for evidence and limitations.
+
+## v0.8 · Computer interaction foundation
+
+Expanded the registry to 22 scoped tools for approved browser/application launches,
+workspace inspection, Git, system information, and Hub productivity. Deterministic
+intent routing and capability awareness select relevant tools; desktop actions use
+the existing single-use confirmation and redacted audit path. Browser search opens
+Google results only and does not read page contents. See
+[the implementation guide](v08-computer-interaction.md) and
+[verification evidence](v08-verification.json).
+
+## v0.8.1 · Conversation continuity and task workflows
+
+Added durable conversation-scoped project references and pending task details,
+explicit task approval, verified writes with idempotent operation receipts, and
+bounded source-linked excerpts from older user messages. The launcher can reuse a
+verified running instance without duplicating services. Validation recorded 333
+backend tests, 32 frontend tests, 13 Edge PWA checks, and three live local-model
+regressions; see [continuity details](v081-continuity.md) and
+[verification evidence](v081-verification.json).
+
+## v0.9 · Project coworker
+
+Added a project-focus view and a reviewed file-edit workflow for approved project
+Markdown/text files. Drafts use saved project records and available local Git
+metadata; applying requires approval and verifies the written bytes. Stored
+originals support guarded undo or download-based recovery. See the current
+[project coworker overview](../README.md#v09-project-coworker) and its
+[focused regression tests](../tests/test_project_coworker.py).
+
+## v0.9.1 · Progress sources and review baselines
+
+Added progress-source selection and project/document-scoped baselines. Reviews can
+compare task states, milestone completion, project notes, and available local
+commits; selected changes are previewed before approval. A successful save records
+the full reviewed snapshot, including items omitted from the published update, and
+undo restores the prior baseline. See the
+[release workflow](../README.md#v091-progress-since-approval) and
+[project coworker tests](../tests/test_project_coworker.py).

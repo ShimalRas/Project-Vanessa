@@ -164,16 +164,12 @@ model-generated text or a romantic persona never grants operating-system access.
 
 ## Scoped tools and Windows integration
 
-Vanessa can request six registered tools through Ollama's native tool-call protocol:
-
-| Tool | Permission | Scope |
-|---|---|---|
-| `get_current_datetime` | READ | Actual system date/time and timezone |
-| `list_workspace_files` | READ | Bounded listings in approved named roots |
-| `read_workspace_file` | READ | Bounded, permitted UTF-8 text files |
-| `git_status` | READ | Branch/change metadata in an approved repository |
-| `git_recent_commits` | READ | Recent commit metadata, without fetching |
-| `open_application` | CONFIRM | Installed allowlisted Windows apps; initially VS Code |
+Vanessa currently has 22 registered tools across browser, application, workspace,
+Git, system, and Hub productivity workflows. Read tools are bounded to approved
+roots and local system information. Browser actions are limited to validated
+HTTP(S) URLs and approved browser applications; search opens Google results and
+does not read page contents. Task creation and memory saves use their existing
+validation and confirmation rules.
 
 This checkout explicitly approves only `vanessa: .` in `config/settings.yaml`.
 Other installed homes default to no filesystem roots. `/workspaces` shows the actual
@@ -206,9 +202,11 @@ Tools are validated and audited before execution. Isolated workers have executio
 deadlines, output limits, and stripped credential environments. The loop limits
 iterations/calls and suppresses equivalent duplicate calls. Tool data stays separate
 from system instructions. Verified receipts report actual outcomes rather than
-trusting model prose about actions. There is no deletion, arbitrary shell/code,
-installation, web, messaging, or cloud tool. See [docs/tools.md](docs/tools.md) for
-configuration, audit privacy, verification results, the exact file list, and limits.
+trusting model prose about actions. Vanessa has no arbitrary shell/code execution,
+deletion, installation, messaging, page-content reading, or cloud tool. Project
+progress edits are restricted to approved project files and require review and
+approval before writing. See the [computer interaction guide](docs/v08-computer-interaction.md)
+and [project edit tests](tests/test_project_coworker.py) for current boundaries.
 
 Intensity controls use `0`–`3`: off/minimal, subtle, balanced, expressive. Technical
 formality instead runs from casual (`0`) to formal (`3`), with technical precision

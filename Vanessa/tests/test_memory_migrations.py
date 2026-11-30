@@ -1,3 +1,4 @@
+import shutil
 import sqlite3
 from pathlib import Path
 
@@ -6,6 +7,8 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import URL, create_engine, inspect, text
 
+from vanessa.hub.schemas import ProjectInput, TaskInput
+from vanessa.hub.store import HubStore
 from vanessa.memory.database import backup_database, open_database
 from vanessa.memory.records import MemoryDraft
 from vanessa.memory.service import ConversationStore
@@ -63,6 +66,41 @@ def test_online_backup_includes_wal_memory_and_conversation_and_never_overwrites
         backup_database(runtime.engine, destination)
     with sqlite3.connect(destination) as snapshot:
         assert snapshot.execute("SELECT count(*) FROM memories").fetchone()[0] == 1
+
+
+def test_online_backup_restores_conversation_memory_and_hub_records(runtime, tmp_path):
+    conversation = runtime.store.create("Restore verification")
+    runtime.orchestrator.chat(conversation.id, "Keep this exchange.")
+    memory = runtime.memories.add(MemoryDraft(content="Restore this confirmed memory."))
+    hub = HubStore(runtime.engine)
+    project = hub.save("projects", ProjectInput(name="Restore project").model_dump(mode="json"))
+    task = hub.save(
+        "tasks",
+        TaskInput(title="Restore task", project_id=project["id"]).model_dump(mode="json"),
+    )
+
+    backup = tmp_path / "backup.sqlite3"
+    restored_path = tmp_path / "restored.sqlite3"
+    backup_database(runtime.engine, backup)
+    shutil.copy2(backup, restored_path)
+
+    restored_engine = open_database(restored_path)
+    try:
+        transcript = ConversationStore(restored_engine).export(conversation.id)
+        assert transcript["messages"][0]["content"] == "Keep this exchange."
+        assert (
+            transcript["messages"][1]["content"]
+            == "Hello, darling. I'm Vanessa, your AI companion."
+        )
+        assert MemoryStore(restored_engine).get(memory.id).content == memory.content
+        restored_hub = HubStore(restored_engine)
+        assert restored_hub.get("projects", project["id"])["name"] == "Restore project"
+        assert restored_hub.get("tasks", task["id"])["title"] == "Restore task"
+        with restored_engine.connect() as connection:
+            assert connection.exec_driver_sql("PRAGMA integrity_check").scalar_one() == "ok"
+            assert connection.exec_driver_sql("PRAGMA foreign_key_check").all() == []
+    finally:
+        restored_engine.dispose()
 
 
 def test_upgrade_v002_preserves_memories_and_adds_audit(tmp_path):

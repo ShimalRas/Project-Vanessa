@@ -1,0 +1,128 @@
+.bc-character {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  isolation: isolate;
+}
+.bc-character:focus-visible {
+  outline: 2px solid #dbc6ee;
+  outline-offset: -4px;
+  border-radius: 20px;
+}
+.bc-character-motion {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  transform-origin: 50% 90%;
+  --bc-motion: 1;
+}
+.bc-character[data-intensity='gentle'] .bc-character-motion {
+  --bc-motion: 0.5;
+}
+.bc-character img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.bc-character.bc-size-small .bc-character-motion {
+  top: 12.5%;
+  height: 75%;
+}
+.bc-character.bc-size-medium .bc-character-motion {
+  top: 6%;
+  height: 88%;
+}
+.bc-character-fallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 160px;
+  background: #3f314a;
+  border: 1px solid #d2bfdc;
+  border-radius: 50%;
+  font: italic 70px Georgia;
+  color: #eee4f4;
+}
+.bc-character[data-motion='breathe'] .bc-character-motion {
+  animation: bc-breathe 6.5s ease-in-out infinite;
+}
+.bc-character[data-motion='tilt_left'] .bc-character-motion {
+  animation: bc-left 1.4s ease-in-out;
+}
+.bc-character[data-motion='tilt_right'] .bc-character-motion {
+  animation: bc-right 1.4s ease-in-out;
+}
+.bc-character[data-motion='bounce'] .bc-character-motion {
+  animation: bc-bounce 0.85s ease-in-out;
+}
+@keyframes bc-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(calc(-4px * var(--bc-motion))) scale(1.008);
+  }
+}
+@keyframes bc-left {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  45%,
+  65% {
+    transform: rotate(calc(-4deg * var(--bc-motion)));
+  }
+}
+@keyframes bc-right {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  45%,
+  65% {
+    transform: rotate(calc(4deg * var(--bc-motion)));
+  }
+}
+@keyframes bc-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(calc(-13px * var(--bc-motion)));
+  }
+  70% {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-character .bc-character-motion {
+    animation: none !important;
+    transform: none !important;
+  }
+}

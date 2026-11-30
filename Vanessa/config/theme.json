@@ -1,0 +1,50 @@
+{
+  "theme_version": 1,
+  "default_theme": "lavender",
+  "presets": {
+    "lavender": {
+      "label": "Soft lavender",
+      "colors": {
+        "base": "#0D0F17",
+        "sidebar": "#0A0C12",
+        "raised": "#151822",
+        "hover": "#242330",
+        "line": "#C7B5CF26",
+        "text": "#EAE7F1",
+        "muted": "#AAA5BD",
+        "faint": "#968EA8",
+        "lavender": "#BEACEC",
+        "pink": "#D2A8B7",
+        "sage": "#A4BFAE",
+        "lavender-wash": "#B69AC514",
+        "sage-wash": "#A4BFAE0A",
+        "silver": "#F2F1F7",
+        "violet": "#93829F",
+        "deep-rose": "#834657",
+        "crimson": "#C52D4A"
+      }
+    },
+    "rose": {
+      "label": "Quiet rose",
+      "colors": {
+        "base": "#130F17",
+        "sidebar": "#100C13",
+        "raised": "#1B1620",
+        "hover": "#2A202E",
+        "line": "#D8B1C026",
+        "text": "#F0E7EC",
+        "muted": "#C0ADB9",
+        "faint": "#AC96A6",
+        "lavender": "#DEB4CA",
+        "pink": "#DEB8BF",
+        "sage": "#A4BFAE",
+        "lavender-wash": "#D2A1B514",
+        "sage-wash": "#A4BFAE0A",
+        "silver": "#F2F1F7",
+        "violet": "#A3899E",
+        "deep-rose": "#834657",
+        "crimson": "#C52D4A"
+      }
+    }
+  }
+}

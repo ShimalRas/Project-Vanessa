@@ -1,0 +1,304 @@
+{
+  "label": "before-final",
+  "ollama": {
+    "version": "0.40.15"
+  },
+  "context": 16384,
+  "temperature": 0,
+  "num_predict": 96,
+  "scope": "Actual Hub orchestrator/provider streaming path; synthetic disposable conversations; TTFT excludes browser/SSE delivery",
+  "rows": [
+    {
+      "case": "arithmetic",
+      "round": 0,
+      "wall_ms": 8105.17,
+      "ttft_ms": 7972.46,
+      "tokens_per_second": 32.52,
+      "output_tokens": 4,
+      "input_tokens": 1658,
+      "quality_pass": true,
+      "answer": "323",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 5392218191,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:59:27.3481216+05:30",
+            "size_vram": 4270084586,
+            "context_length": 16384,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "input_tokens": 1658,
+        "output_tokens": 4,
+        "duration_ms": 7972,
+        "generation_ms": 123
+      },
+      "context_budget": null
+    },
+    {
+      "case": "code",
+      "round": 0,
+      "wall_ms": 1224.2,
+      "ttft_ms": 799.13,
+      "tokens_per_second": 23.87,
+      "output_tokens": 10,
+      "input_tokens": 1663,
+      "quality_pass": true,
+      "answer": "def square(n):\n    return n * n",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 5392218191,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:59:30.713881+05:30",
+            "size_vram": 4270084586,
+            "context_length": 16384,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "input_tokens": 1663,
+        "output_tokens": 10,
+        "duration_ms": 1058,
+        "generation_ms": 419
+      },
+      "context_budget": null
+    },
+    {
+      "case": "identity",
+      "round": 0,
+      "wall_ms": 1262.47,
+      "ttft_ms": 496.51,
+      "tokens_per_second": 22.37,
+      "output_tokens": 17,
+      "input_tokens": 1654,
+      "quality_pass": true,
+      "answer": "I'm Vanessa, your AI wife\u2014how's your day going, darling?",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 5392218191,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:59:34.0834986+05:30",
+            "size_vram": 4270084586,
+            "context_length": 16384,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "input_tokens": 1654,
+        "output_tokens": 17,
+        "duration_ms": 1128,
+        "generation_ms": 760
+      },
+      "context_budget": null
+    },
+    {
+      "case": "arithmetic",
+      "round": 1,
+      "wall_ms": 643.71,
+      "ttft_ms": 450.61,
+      "tokens_per_second": 21.28,
+      "output_tokens": 4,
+      "input_tokens": 1658,
+      "quality_pass": true,
+      "answer": "323",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 5392218191,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:59:36.7966219+05:30",
+            "size_vram": 4270084586,
+            "context_length": 16384,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "input_tokens": 1658,
+        "output_tokens": 4,
+        "duration_ms": 521,
+        "generation_ms": 188
+      },
+      "context_budget": null
+    },
+    {
+      "case": "code",
+      "round": 1,
+      "wall_ms": 1546.48,
+      "ttft_ms": 1149.48,
+      "tokens_per_second": 22.37,
+      "output_tokens": 10,
+      "input_tokens": 1663,
+      "quality_pass": true,
+      "answer": "def square(n):\n    return n * n",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 5392218191,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:59:40.4598221+05:30",
+            "size_vram": 4270084586,
+            "context_length": 16384,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "input_tokens": 1663,
+        "output_tokens": 10,
+        "duration_ms": 1422,
+        "generation_ms": 447
+      },
+      "context_budget": null
+    },
+    {
+      "case": "identity",
+      "round": 1,
+      "wall_ms": 1331.04,
+      "ttft_ms": 462.17,
+      "tokens_per_second": 19.72,
+      "output_tokens": 17,
+      "input_tokens": 1654,
+      "quality_pass": true,
+      "answer": "I'm Vanessa, your AI wife\u2014how's your day going, darling?",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 5392218191,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:59:43.8535099+05:30",
+            "size_vram": 4270084586,
+            "context_length": 16384,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "input_tokens": 1654,
+        "output_tokens": 17,
+        "duration_ms": 1269,
+        "generation_ms": 862
+      },
+      "context_budget": null
+    }
+  ],
+  "telemetry": {
+    "ram": {
+      "total_bytes": 16870146048,
+      "used_bytes": 14675693568,
+      "percent": 86.0
+    },
+    "uptime_seconds": 1447062.015,
+    "battery": {
+      "percent": 98,
+      "plugged_in": true
+    },
+    "sampled_at": "2026-11-16T09:24:46.155037+00:00",
+    "cpu_percent": null,
+    "cpu_status": "Awaiting two CPU samples or unsupported platform",
+    "cpu_model": "Intel(R) Core(TM) 5 210H",
+    "logical_cores": 12,
+    "storage": {
+      "total_bytes": 479244316672,
+      "used_bytes": 351166763008,
+      "percent": 73.3
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "percent": 4.0,
+      "vram_used_mib": 4573.0,
+      "vram_total_mib": 6144.0,
+      "temperature_c": 54.0
+    },
+    "cpu_temperature_c": null,
+    "temperature_status": "No reliable CPU temperature source configured",
+    "source": "Windows system APIs and fixed NVIDIA read-only query",
+    "collection_ms": 266.0
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "backup": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa\\.tmp\\v081-checkpoint-20261127-144714",
+  "migration_target": "006",
+  "legacy_tables_unchanged": {
+    "conversations": true,
+    "messages": true,
+    "model_usage": true,
+    "memories": true,
+    "tool_executions": true,
+    "hub_projects": true,
+    "hub_tasks": true,
+    "hub_knowledge_roots": true,
+    "hub_documents": true,
+    "hub_document_fts": true,
+    "hub_document_fts_data": true,
+    "hub_document_fts_idx": true,
+    "hub_document_fts_content": true,
+    "hub_document_fts_docsize": true,
+    "hub_document_fts_config": true,
+    "hub_activity": true,
+    "hub_inference": true,
+    "hub_citations": true
+  },
+  "migration_copy_passed": true,
+  "pre_activation_original_table_checks": {
+    "alembic_version": true,
+    "conversations": true,
+    "messages": true,
+    "model_usage": true,
+    "memories": true,
+    "tool_executions": true,
+    "hub_projects": true,
+    "hub_tasks": true,
+    "hub_knowledge_roots": true,
+    "hub_documents": true,
+    "hub_document_fts": true,
+    "hub_document_fts_data": true,
+    "hub_document_fts_idx": true,
+    "hub_document_fts_content": true,
+    "hub_document_fts_docsize": true,
+    "hub_document_fts_config": true,
+    "hub_activity": true,
+    "hub_inference": true,
+    "hub_citations": true
+  },
+  "verified_at_utc": "2026-11-27T09:44:26.450268+00:00",
+  "production_schema": "006",
+  "production_legacy_tables_unchanged": {
+    "conversations": true,
+    "messages": true,
+    "model_usage": true,
+    "memories": true,
+    "tool_executions": true,
+    "hub_projects": true,
+    "hub_tasks": true,
+    "hub_knowledge_roots": true,
+    "hub_documents": true,
+    "hub_document_fts": true,
+    "hub_document_fts_data": true,
+    "hub_document_fts_idx": true,
+    "hub_document_fts_content": true,
+    "hub_document_fts_docsize": true,
+    "hub_document_fts_config": true,
+    "hub_activity": true,
+    "hub_inference": true,
+    "hub_citations": true
+  },
+  "activated": true,
+  "startup_reuse_live_verified": true,
+  "tests": {
+    "baseline_backend": {
+      "passed": 310,
+      "skipped": 4,
+      "seconds": 16.8
+    },
+    "backend": {
+      "passed": 333,
+      "skipped": 4,
+      "seconds": 53.59
+    },
+    "final_tool_checks": {
+      "passed": 58,
+      "seconds": 8.64
+    },
+    "frontend": {
+      "passed": 32,
+      "seconds": 8.81
+    },
+    "edge_pwa": {
+      "passed": 13,
+      "stats": {
+        "startTime": "2026-11-27T09:38:30.123Z",
+        "duration": 86320.675,
+        "expected": 13,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "fixture": ".tmp/desktop-e2e-c6a3c0c38eb0"
+    },
+    "live_ollama": {
+      "passed": 3,
+      "seconds": 31.2
+    },
+    "process_restart_acceptance": [
+      "clarification_persisted",
+      "process_restart_resumed_details",
+      "fresh_exact_approval",
+      "single_use_approval",
+      "task_verified_in_storage",
+      "retry_did_not_duplicate_task",
+      "permission_denial_did_not_write",
+      "real_local_inference_after_restart",
+      "source_linked_excerpts_separate_from_facts"
+    ],
+    "python_lint": "passed",
+    "python_format": "passed",
+    "frontend_format": "passed",
+    "production_build": "passed"
+  },
+  "url": "http://127.0.0.1:1420/",
+  "inference": "local-only Ollama qwen3:4b-instruct",
+  "limitations": [
+    "Bounded project-task workflow, not unrestricted planning",
+    "Extractive excerpts, not semantic synthesis",
+    "No persisted approval tokens or credentials",
+    "Unknown outcomes without receipts require review"
+  ]
+}

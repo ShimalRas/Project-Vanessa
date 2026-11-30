@@ -1,0 +1,41 @@
+{
+  "disposable_home": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa\\.tmp\\continuity-live-b4371e2f1927",
+  "local_only": true,
+  "context": 8192,
+  "checks": [
+    "clarification_persisted",
+    "process_restart_resumed_details",
+    "fresh_exact_approval",
+    "single_use_approval",
+    "task_verified_in_storage",
+    "retry_did_not_duplicate_task",
+    "permission_denial_did_not_write",
+    "real_local_inference_after_restart",
+    "source_linked_excerpts_separate_from_facts"
+  ],
+  "passed": true,
+  "task_id": "7a9582c1-241b-4134-a0fe-c5e1174b3943",
+  "model": "qwen3:4b-instruct",
+  "summary_sources": [
+    {
+      "message_id": 1,
+      "excerpt": "Add a task to my project.",
+      "truncated": false
+    },
+    {
+      "message_id": 3,
+      "excerpt": "Vanessa Hub. Test the approval flow.",
+      "truncated": false
+    },
+    {
+      "message_id": 5,
+      "excerpt": "Try again.",
+      "truncated": false
+    },
+    {
+      "message_id": 7,
+      "excerpt": "Add a task to my project.",
+      "truncated": false
+    }
+  ]
+}

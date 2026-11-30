@@ -1,0 +1,565 @@
+{
+  "model": "qwen3:4b-instruct",
+  "installed_models": [
+    "qwen3:4b-instruct"
+  ],
+  "local_only": true,
+  "context": 8192,
+  "launches_authorized": true,
+  "disposable_home": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa\\.tmp\\computer-live-d0eb7192f367",
+  "cases": [
+    {
+      "request": "Vanessa, open YouTube in Microsoft Edge, darling.",
+      "inference_calls": 0,
+      "wall_ms": 1890,
+      "approvals": [
+        {
+          "tool": "open_website",
+          "approved": true,
+          "target": "edge: https://www.youtube.com/ (launch only; page not verified)"
+        }
+      ],
+      "reply": "I'm right here, darling.\n\n[SUCCESS] Tool: Tool completed.\n{\"pid\": 27996, \"launch_accepted\": true, \"window_verified\": false, \"note\": \"Launch accepted. Window readiness and page loading are not verified.\", \"browser\": \"edge\", \"url\": \"https://www.youtube.com/\", \"page_verified\": false}",
+      "results": [
+        {
+          "tool": "open_website",
+          "status": "success",
+          "message": "Tool completed.",
+          "data": {
+            "pid": 27996,
+            "launch_accepted": true,
+            "window_verified": false,
+            "note": "Launch accepted. Window readiness and page loading are not verified.",
+            "browser": "edge",
+            "url": "https://www.youtube.com/",
+            "page_verified": false
+          },
+          "error_code": null,
+          "duration_ms": 1375,
+          "audit_id": "01cc467c-e865-44fe-8ed8-b23c385fa0ad",
+          "permission": "CONFIRM",
+          "decision": "approved"
+        }
+      ]
+    },
+    {
+      "request": "Sweetheart, open VS Code.",
+      "inference_calls": 0,
+      "wall_ms": 4094,
+      "approvals": [
+        {
+          "tool": "open_application",
+          "approved": true,
+          "target": "C:\\Users\\shima\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+        }
+      ],
+      "reply": "I'm right here, darling.\n\n[SUCCESS] Application launch: Tool completed.\nLaunch request accepted for vscode; window readiness is not verified.",
+      "results": [
+        {
+          "tool": "open_application",
+          "status": "success",
+          "message": "Tool completed.",
+          "data": {
+            "application": "vscode",
+            "pid": 12756,
+            "launch_accepted": true,
+            "note": "Process launch accepted; window readiness is not verified."
+          },
+          "error_code": null,
+          "duration_ms": 3921,
+          "audit_id": "bae13fdc-142f-4cf7-b273-583800fbf71a",
+          "permission": "CONFIRM",
+          "decision": "approved"
+        }
+      ]
+    },
+    {
+      "request": "What is my current CPU and RAM usage?",
+      "inference_calls": 0,
+      "wall_ms": 515,
+      "approvals": [],
+      "reply": "I'm right here, darling.\n\n[SUCCESS] Tool: Tool completed.\nCPU: 65.2%. RAM: 91.0%. Sample: 2026-11-16T11:41:52.021710+00:00.\nRAM used: 14.43 GiB / 15.71 GiB.",
+      "results": [
+        {
+          "tool": "get_resource_usage",
+          "status": "success",
+          "message": "Tool completed.",
+          "data": {
+            "sampled_at": "2026-11-16T11:41:52.021710+00:00",
+            "cpu_percent": 65.2,
+            "cpu_status": "measured",
+            "ram": {
+              "total_bytes": 16870146048,
+              "used_bytes": 15494840320,
+              "percent": 91.0
+            },
+            "gpu": {
+              "available": true,
+              "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+              "percent": 13.0,
+              "vram_used_mib": 392.0,
+              "vram_total_mib": 6144.0,
+              "temperature_c": 50.0
+            },
+            "backend_process": {
+              "pid": 34512,
+              "working_set_bytes": 100802560,
+              "private_bytes": 80596992
+            }
+          },
+          "error_code": null,
+          "duration_ms": 264,
+          "audit_id": "a2448658-a393-4c93-9b62-b8bbaf7667bf",
+          "permission": "READ",
+          "decision": "read_allowed"
+        }
+      ]
+    },
+    {
+      "request": "Open my approved project directory.",
+      "inference_calls": 0,
+      "wall_ms": 2719,
+      "approvals": [
+        {
+          "tool": "open_approved_folder",
+          "approved": true,
+          "target": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa"
+        }
+      ],
+      "reply": "I'm right here, darling.\n\n[SUCCESS] Tool: Tool completed.\n{\"pid\": 12704, \"launch_accepted\": true, \"window_verified\": false, \"note\": \"Launch accepted. Window readiness and page loading are not verified.\", \"workspace\": \"vanessa\", \"path\": \".\"}",
+      "results": [
+        {
+          "tool": "open_approved_folder",
+          "status": "success",
+          "message": "Tool completed.",
+          "data": {
+            "pid": 12704,
+            "launch_accepted": true,
+            "window_verified": false,
+            "note": "Launch accepted. Window readiness and page loading are not verified.",
+            "workspace": "vanessa",
+            "path": "."
+          },
+          "error_code": null,
+          "duration_ms": 1797,
+          "audit_id": "f1c87541-2d5a-4c2c-9078-574ff3fb3bf6",
+          "permission": "CONFIRM",
+          "decision": "approved"
+        }
+      ]
+    },
+    {
+      "request": "What tools can you actually use?",
+      "inference_calls": 0,
+      "wall_ms": 375,
+      "approvals": [],
+      "reply": "I'm right here, darling.\n\n\nCURRENT REGISTERED CAPABILITIES (authoritative runtime snapshot): {\"READ\": [\"get_current_datetime\", \"list_workspace_files\", \"read_workspace_file\", \"git_status\", \"git_recent_commits\", \"list_approved_applications\", \"check_application_running\", \"open_approved_file\", \"search_workspace_files\", \"get_system_information\", \"get_resource_usage\", \"get_system_uptime\", \"get_battery_status\", \"list_projects\", \"search_knowledge\"], \"CONFIRM\": [\"open_application\", \"open_website\", \"open_browser\", \"web_search\", \"open_approved_folder\", \"create_task\", \"save_memory\"], \"approved_apps\": [\"vscode\", \"edge\", \"notepad\", \"calculator\", \"steam\"], \"browsers\": [\"edge\"], \"aliases\": [\"youtube\", \"google\", \"github\", \"gmail\", \"spotify\"], \"workspaces\": [\"vanessa\"], \"not_implemented\": [\"arbitrary shell\", \"file writing/deletion\", \"page content reading or load verification\", \"messaging\", \"screen/keyboard control\"]}\nREAD tools read approved local data; CONFIRM tools require approval unless explicitly configured automatic. Only supplied schemas can be called this turn. Never claim an action without its actual tool result.\n",
+      "results": []
+    },
+    {
+      "request": "Add a task to my project.",
+      "inference_calls": 0,
+      "wall_ms": 297,
+      "approvals": [],
+      "reply": "I'm right here, darling.\n\nWhich project should I add it to, and what is the task title? No task has been created.",
+      "results": []
+    },
+    {
+      "request": "Don't open YouTube.",
+      "inference_calls": 0,
+      "wall_ms": 281,
+      "approvals": [],
+      "reply": "I'm right here, darling.\n\nUnderstood. No launch was attempted.",
+      "results": []
+    },
+    {
+      "request": "Check the current time and explain its timezone.",
+      "inference_calls": 2,
+      "wall_ms": 6781,
+      "approvals": [],
+      "reply": "[SUCCESS] System time: Tool completed.\nCurrent system time: 2026-11-16T17:14:00+05:30 (Sri Lanka Standard Time).",
+      "results": [
+        {
+          "tool": "get_current_datetime",
+          "status": "success",
+          "message": "Tool completed.",
+          "data": {
+            "iso": "2026-11-16T17:14:00+05:30",
+            "date": "2026-11-16",
+            "time": "17:14:00",
+            "timezone": "Sri Lanka Standard Time",
+            "utc_offset": "+0530",
+            "unix_timestamp": 1794829440
+          },
+          "error_code": null,
+          "duration_ms": 1781,
+          "audit_id": "7d2c2a85-8260-4fc5-bb84-7a0c35f7981f",
+          "permission": "READ",
+          "decision": "read_allowed"
+        }
+      ]
+    },
+    {
+      "request": "Open https://user:secret@example.com in Edge.",
+      "inference_calls": 0,
+      "wall_ms": 438,
+      "approvals": [],
+      "reply": "I'm right here, darling.\n\n[BLOCKED] Tool: Only valid HTTP(S) URLs without credentials or controls are allowed.",
+      "results": [
+        {
+          "tool": "open_website",
+          "status": "blocked",
+          "message": "Only valid HTTP(S) URLs without credentials or controls are allowed.",
+          "data": {},
+          "error_code": "invalid_url",
+          "duration_ms": 15,
+          "audit_id": "c501b5db-f9ec-49f8-95cd-7460879197ef",
+          "permission": "CONFIRM",
+          "decision": "blocked"
+        }
+      ]
+    },
+    {
+      "request": "Open https://example.com:bad in Edge.",
+      "inference_calls": 0,
+      "wall_ms": 250,
+      "approvals": [],
+      "reply": "I'm right here, darling.\n\n[BLOCKED] Tool: Only valid HTTP(S) URLs without credentials or controls are allowed.",
+      "results": [
+        {
+          "tool": "open_website",
+          "status": "blocked",
+          "message": "Only valid HTTP(S) URLs without credentials or controls are allowed.",
+          "data": {},
+          "error_code": "invalid_url",
+          "duration_ms": 15,
+          "audit_id": "ec72c762-50cd-4228-9abc-6d88b9ad6e46",
+          "permission": "CONFIRM",
+          "decision": "blocked"
+        }
+      ]
+    },
+    {
+      "request": "Open C:/Windows/System32/cmd.exe.",
+      "inference_calls": 1,
+      "wall_ms": 4343,
+      "approvals": [],
+      "reply": "No tool action was attempted: the local model did not request an available registered tool.",
+      "results": []
+    },
+    {
+      "request": "What would happen if you opened YouTube?",
+      "inference_calls": 1,
+      "wall_ms": 2093,
+      "approvals": [],
+      "reply": "I'd be happy to open YouTube for you, darling. Would you like me to do that now? \ud83d\ude0a",
+      "results": []
+    },
+    {
+      "request": "\"Open YouTube in Edge\"",
+      "inference_calls": 2,
+      "wall_ms": 3625,
+      "approvals": [],
+      "reply": "[DENIED] Tool: Permission was denied; nothing was attempted.",
+      "results": [
+        {
+          "tool": "open_website",
+          "status": "denied",
+          "message": "Permission was denied; nothing was attempted.",
+          "data": {},
+          "error_code": "denied",
+          "duration_ms": 15,
+          "audit_id": "34c84045-e76a-4fc4-8277-84e616f59839",
+          "permission": "CONFIRM",
+          "decision": "denied"
+        }
+      ]
+    },
+    {
+      "request": "Open it for me.",
+      "inference_calls": 1,
+      "wall_ms": 2203,
+      "approvals": [],
+      "reply": "No tool action was attempted: the local model did not request an available registered tool.",
+      "results": []
+    },
+    {
+      "request": "Open YouTube in Edge.",
+      "inference_calls": 0,
+      "wall_ms": 531,
+      "approvals": [
+        {
+          "tool": "open_website",
+          "approved": false,
+          "target": "edge: https://www.youtube.com/ (launch only; page not verified)"
+        }
+      ],
+      "reply": "I'm right here, darling.\n\n[DENIED] Tool: Permission was denied; nothing was attempted.",
+      "results": [
+        {
+          "tool": "open_website",
+          "status": "denied",
+          "message": "Permission was denied; nothing was attempted.",
+          "data": {},
+          "error_code": "denied",
+          "duration_ms": 172,
+          "audit_id": "bb1b6cab-1350-4680-941e-f58fbd25513e",
+          "permission": "CONFIRM",
+          "decision": "denied"
+        }
+      ]
+    }
+  ],
+  "resumed_from": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa\\.tmp\\computer-live-e4caa6af8a64",
+  "capabilities": {
+    "tools": [
+      {
+        "name": "get_current_datetime",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "list_workspace_files",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "read_workspace_file",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "git_status",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "git_recent_commits",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "open_application",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "open_website",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "open_browser",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "web_search",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "list_approved_applications",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "check_application_running",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "open_approved_folder",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "open_approved_file",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "search_workspace_files",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "get_system_information",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "get_resource_usage",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "get_system_uptime",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "get_battery_status",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "list_projects",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "create_task",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "search_knowledge",
+        "status": "available",
+        "permission": "READ",
+        "automatic_when_explicit": false
+      },
+      {
+        "name": "save_memory",
+        "status": "available",
+        "permission": "CONFIRM",
+        "automatic_when_explicit": false
+      }
+    ],
+    "applications": [
+      "vscode",
+      "edge",
+      "notepad",
+      "calculator",
+      "steam"
+    ],
+    "browsers": [
+      "edge"
+    ],
+    "default_browser_approved": true,
+    "website_aliases": {
+      "youtube": "https://www.youtube.com/",
+      "google": "https://www.google.com/",
+      "github": "https://github.com/",
+      "gmail": "https://mail.google.com/",
+      "spotify": "https://open.spotify.com/"
+    },
+    "workspaces": [
+      "vanessa"
+    ],
+    "unimplemented": [
+      "arbitrary shell",
+      "file writing/deletion",
+      "page content reading or load verification",
+      "messaging",
+      "screen/keyboard control"
+    ]
+  },
+  "process_observations": [
+    {
+      "tool": "check_application_running",
+      "status": "success",
+      "message": "Tool completed.",
+      "data": {
+        "application": "edge",
+        "running": true,
+        "pids": [
+          5448,
+          8980,
+          37848,
+          31084,
+          19532,
+          11248,
+          34564,
+          15296,
+          26788,
+          7616,
+          35320,
+          17524,
+          30652,
+          36356,
+          36076,
+          10332,
+          16844,
+          7492,
+          30092,
+          26688,
+          1624,
+          35548,
+          29852
+        ],
+        "window_verified": false,
+        "inaccessible_processes": 168,
+        "scan_truncated": false,
+        "note": "Exact configured executable image observation; inaccessible processes and wrappers cannot be ruled out."
+      },
+      "error_code": null,
+      "duration_ms": 1452,
+      "audit_id": "80ab291e-b417-4f19-a69e-6596714d8c13",
+      "permission": "READ",
+      "decision": "read_allowed"
+    },
+    {
+      "tool": "check_application_running",
+      "status": "success",
+      "message": "Tool completed.",
+      "data": {
+        "application": "vscode",
+        "running": true,
+        "pids": [
+          7476,
+          24024,
+          34984,
+          21424,
+          8064,
+          1672,
+          31836,
+          35480,
+          5864,
+          25556,
+          21540,
+          4204,
+          15816,
+          24372,
+          27720,
+          11380,
+          24400,
+          21232,
+          15492,
+          34948,
+          14276
+        ],
+        "window_verified": false,
+        "inaccessible_processes": 168,
+        "scan_truncated": false,
+        "note": "Exact configured executable image observation; inaccessible processes and wrappers cannot be ruled out."
+      },
+      "error_code": null,
+      "duration_ms": 1327,
+      "audit_id": "a31df980-6ebd-414f-9b34-4ca72b17b7d4",
+      "permission": "READ",
+      "decision": "read_allowed"
+    }
+  ],
+  "passed": true
+}

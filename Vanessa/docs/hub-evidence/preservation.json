@@ -1,0 +1,36 @@
+{
+  "existing_table_records_identical": true,
+  "tables": {
+    "conversations": {
+      "rows": 7,
+      "sha256": "abaae3e7b68d2a8688fe2a4d589cfb5f7bd6aca6b210bde9582f9e5fb2bf7147"
+    },
+    "messages": {
+      "rows": 28,
+      "sha256": "4265cd11a1ffc72ae2c357b9e45860156598bf1d2684a2ff64fcdc2b28397239"
+    },
+    "model_usage": {
+      "rows": 14,
+      "sha256": "7deef53e33b953e94474bf1ff431ce2e5cceb551a90708983f5c23df941ebcf4"
+    },
+    "memories": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "tool_executions": {
+      "rows": 2,
+      "sha256": "b73bac9dd00bd66bc710da7fc436e4f48b4e2c8f03ed47350196e9be49744c11"
+    }
+  },
+  "persona_and_existing_settings_unchanged": {
+    "config/desktop-companion.json": true,
+    "config/persona.yaml": true,
+    "config/settings.yaml": true,
+    "config/visual-profile.json": true
+  },
+  "original_artwork_files_byte_identical": 5,
+  "retired_source_files_archived_byte_identical": 31,
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "revision": "004"
+}

@@ -1,0 +1,125 @@
+{
+  "checkpoint": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa\\.tmp\\v08-checkpoint-20261116-165847",
+  "database_logically_unchanged": true,
+  "table_checks": {
+    "alembic_version": true,
+    "conversations": true,
+    "messages": true,
+    "model_usage": true,
+    "memories": true,
+    "tool_executions": true,
+    "hub_projects": true,
+    "hub_tasks": true,
+    "hub_knowledge_roots": true,
+    "hub_documents": true,
+    "hub_document_fts": true,
+    "hub_document_fts_data": true,
+    "hub_document_fts_idx": true,
+    "hub_document_fts_content": true,
+    "hub_document_fts_docsize": true,
+    "hub_document_fts_config": true,
+    "hub_activity": true,
+    "hub_inference": true,
+    "hub_citations": true
+  },
+  "current_counts": {
+    "alembic_version": 1,
+    "conversations": 8,
+    "messages": 36,
+    "model_usage": 18,
+    "memories": 0,
+    "tool_executions": 2,
+    "hub_projects": 0,
+    "hub_tasks": 0,
+    "hub_knowledge_roots": 0,
+    "hub_documents": 0,
+    "hub_document_fts": 0,
+    "hub_document_fts_data": 2,
+    "hub_document_fts_idx": 0,
+    "hub_document_fts_content": 0,
+    "hub_document_fts_docsize": 0,
+    "hub_document_fts_config": 1,
+    "hub_activity": 13,
+    "hub_inference": 4,
+    "hub_citations": 0
+  },
+  "existing_non_deployment_configuration_unchanged": true,
+  "configuration_checks": {
+    "config/desktop-companion.json": true,
+    "config/persona.yaml": true,
+    "config/theme.json": true,
+    "config/visual-profile.json": true
+  },
+  "tests_pending_final_collection": false,
+  "ollama_final_status": {
+    "configured_model": "qwen3:4b-instruct",
+    "configured_context": 8192,
+    "profile": "balanced",
+    "loaded_models": [
+      {
+        "name": "qwen3:4b-instruct",
+        "size": 3877571133,
+        "size_vram": 3877571133,
+        "context_length": 8192
+      }
+    ]
+  },
+  "verified_at_utc": "2026-11-16T12:19:46.244805+00:00",
+  "tests": {
+    "baseline_backend": {
+      "passed": 246,
+      "skipped": 4
+    },
+    "full_backend_regression": {
+      "passed": 309,
+      "skipped": 4,
+      "seconds": 162.05
+    },
+    "final_computer_interaction_checks": {
+      "passed": 63,
+      "seconds": 36.38,
+      "note": "Includes one additional browser-only configuration test added after the full run; all final backend routing changes covered."
+    },
+    "live_ollama_regressions": {
+      "passed": 3,
+      "seconds": 79.28
+    },
+    "frontend_unit": {
+      "passed": 30,
+      "seconds": 55.25
+    },
+    "edge_full_production_pwa": {
+      "passed": 12,
+      "minutes": 4.3,
+      "fixture": ".tmp/desktop-e2e-ed4c1d18470b"
+    },
+    "edge_final_hud_check": {
+      "passed": 1,
+      "seconds": 28,
+      "fixture": ".tmp/desktop-e2e-9d9067b38a09",
+      "stats": {
+        "startTime": "2026-11-16T12:17:30.418Z",
+        "duration": 27981.913,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "live_computer_acceptance": {
+      "passed_cases": 15,
+      "all_seven_required_requests_passed": true,
+      "report": "v08-live-computer-acceptance.json"
+    },
+    "python_lint": "passed",
+    "python_format": "passed",
+    "frontend_format": "passed",
+    "production_build": "passed"
+  },
+  "limitations": [
+    "No page-load or window-readiness verification",
+    "Read-only approved text previews; no arbitrary binary file execution",
+    "No cloud inference, native compilation or Windows security changes"
+  ],
+  "activation": "Existing Hub processes were left running. Restart the existing Hub terminal and reopen/refresh the PWA to load v0.8 backend code."
+}

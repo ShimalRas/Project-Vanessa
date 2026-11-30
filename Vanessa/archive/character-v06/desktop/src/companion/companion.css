@@ -1,0 +1,111 @@
+/* This entry never imports the main app stylesheet or its opaque :root theme. */
+:root,
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: transparent !important;
+  color: #f2f1f7;
+  font:
+    12px/1.4 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color-scheme: only light;
+}
+* {
+  box-sizing: border-box;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid #dec3e7;
+  outline-offset: 2px;
+}
+.desktop-companion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 4px;
+}
+.desktop-drag {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.desktop-drag:active {
+  cursor: grabbing;
+}
+.desktop-character {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.desktop-character img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.desktop-monogram {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 140px;
+  background: #302537;
+  color: #f2f1f7;
+  border: 1px solid #cdb2d5;
+  border-radius: 50px;
+  font:
+    italic 66px Georgia,
+    serif;
+}
+.desktop-actions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 0;
+}
+.desktop-actions button,
+.desktop-dismiss {
+  color: #f2f1f7;
+  background: #302537;
+  border: 1px solid #aa8eae;
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.desktop-dismiss {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  z-index: 1;
+  font-size: 18px;
+  line-height: 1;
+}
+.desktop-status {
+  margin: 3px 0;
+  padding: 5px 7px;
+  color: #f2f1f7;
+  background: #302537;
+  border-radius: 7px;
+  font-size: 10px;
+}

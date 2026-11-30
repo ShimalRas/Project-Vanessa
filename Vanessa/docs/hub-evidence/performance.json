@@ -1,0 +1,45 @@
+{
+  "observations": {
+    "seconds": 10,
+    "taskDurationDeltaSeconds": 0.045486,
+    "scriptDurationDeltaSeconds": 0.021398,
+    "jsHeapUsedBytes": 5085964,
+    "domNodes": 1009,
+    "inferenceRequests": 0,
+    "reducedMotion": true
+  },
+  "telemetry": {
+    "ram": {
+      "total_bytes": 16870146048,
+      "used_bytes": 15759929344,
+      "percent": 93
+    },
+    "uptime_seconds": 1432700.796,
+    "battery": {
+      "percent": 94,
+      "plugged_in": true
+    },
+    "sampled_at": "2026-11-16T05:25:24.849334+00:00",
+    "cpu_percent": 26.3,
+    "cpu_status": "measured",
+    "cpu_model": "Intel(R) Core(TM) 5 210H",
+    "logical_cores": 12,
+    "storage": {
+      "total_bytes": 479244316672,
+      "used_bytes": 428570492928,
+      "percent": 89.4
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "percent": 15,
+      "vram_used_mib": 4321,
+      "vram_total_mib": 6144,
+      "temperature_c": 50
+    },
+    "cpu_temperature_c": null,
+    "temperature_status": "No reliable CPU temperature source configured",
+    "source": "Windows system APIs and fixed NVIDIA read-only query",
+    "collection_ms": 172
+  }
+}

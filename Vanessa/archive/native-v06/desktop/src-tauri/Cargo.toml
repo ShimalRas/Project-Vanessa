@@ -1,0 +1,17 @@
+[package]
+name = "vanessa-desktop"
+version = "0.6.0"
+description = "Vanessa local desktop companion"
+authors = ["Vanessa Project"]
+edition = "2021"
+rust-version = "1.90"
+
+[lib]
+name = "vanessa_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

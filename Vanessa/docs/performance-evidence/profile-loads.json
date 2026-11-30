@@ -1,0 +1,37 @@
+[
+  {
+    "profile": "eco",
+    "context": 4096,
+    "footprint_bytes": 3180247121,
+    "vram_bytes": 3180247121,
+    "gpu_percent": 100.0
+  },
+  {
+    "profile": "balanced",
+    "context": 8192,
+    "footprint_bytes": 3877571133,
+    "vram_bytes": 3877571133,
+    "gpu_percent": 100.0
+  },
+  {
+    "profile": "advanced",
+    "context": 12288,
+    "footprint_bytes": 4763838052,
+    "vram_bytes": 4296372387,
+    "gpu_percent": 90.19
+  },
+  {
+    "profile": "extended",
+    "context": 16384,
+    "footprint_bytes": 5392218191,
+    "vram_bytes": 4270084586,
+    "gpu_percent": 79.19
+  },
+  {
+    "profile": "balanced",
+    "context": 8192,
+    "footprint_bytes": 3877571133,
+    "vram_bytes": 3877571133,
+    "gpu_percent": 100.0
+  }
+]

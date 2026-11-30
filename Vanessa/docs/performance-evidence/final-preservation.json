@@ -1,0 +1,77 @@
+{
+  "all_existing_columns_and_records_unchanged": true,
+  "tables": {
+    "conversations": {
+      "rows": 8,
+      "sha256": "eceb3d243f27437ac141a7175627245db77d1443969c7be3bdeed5f267315b2f"
+    },
+    "messages": {
+      "rows": 30,
+      "sha256": "f851142c4272ad60ae8ca046a8fea7c4365ed093d68198dfff84f9f91dade76d"
+    },
+    "model_usage": {
+      "rows": 15,
+      "sha256": "829d03d51cbf0d0b2e5b2f79a62a218fc1069f5d19e8f393b2baa03ab71f3bc8"
+    },
+    "memories": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "tool_executions": {
+      "rows": 2,
+      "sha256": "b73bac9dd00bd66bc710da7fc436e4f48b4e2c8f03ed47350196e9be49744c11"
+    },
+    "hub_projects": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_tasks": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_knowledge_roots": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_documents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_document_fts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_document_fts_data": {
+      "rows": 2,
+      "sha256": "ebc9c2e8cb6e5b13837ceaac89259bf4081ad3e2239a59bc2a80bc32d70ca9f3"
+    },
+    "hub_document_fts_idx": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_document_fts_content": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_document_fts_docsize": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "hub_document_fts_config": {
+      "rows": 1,
+      "sha256": "ada92526309f86a3a9ffe14c12a523763133e33caef1f59c210553e4cb604c81"
+    },
+    "hub_activity": {
+      "rows": 4,
+      "sha256": "be49c44c101600603f9b08a2f0dbd781c17a549c9f8e9c073c77dc7a92056275"
+    },
+    "hub_inference": {
+      "rows": 1,
+      "sha256": "ee7bbbc808a484f928bfd7b0259fee20d737895f3b3c5dd5c3a7114f17900035"
+    },
+    "hub_citations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

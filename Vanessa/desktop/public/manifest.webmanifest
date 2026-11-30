@@ -1,0 +1,26 @@
+{
+  "id": "/vanessa-hub",
+  "name": "VANESSA HUB",
+  "short_name": "Vanessa Hub",
+  "description": "Your local personal intelligence and command center.",
+  "lang": "en",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D0F17",
+  "theme_color": "#0D0F17",
+  "icons": [
+    {
+      "src": "/hub-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/hub-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "character_id": "vanessa",
+  "art_style_version": "original-vector-chibi-1",
+  "avatar_mode": "static-master",
+  "default_image": "/avatars/vanessa-companion-placeholder.svg",
+  "frame_size": {
+    "width": 200,
+    "height": 270
+  },
+  "available_expressions": ["neutral"],
+  "available_animations": {
+    "still": {
+      "duration_ms": 0,
+      "loop": false
+    },
+    "breathe": {
+      "duration_ms": 6500,
+      "loop": true
+    },
+    "tilt_left": {
+      "duration_ms": 1400,
+      "loop": false
+    },
+    "tilt_right": {
+      "duration_ms": 1400,
+      "loop": false
+    },
+    "bounce": {
+      "duration_ms": 850,
+      "loop": false
+    }
+  },
+  "asset_paths": ["/avatars/vanessa-companion-placeholder.svg"],
+  "fallback_states": {
+    "idle": "breathe",
+    "blink": "still",
+    "look_left": "tilt_left",
+    "look_right": "tilt_right",
+    "happy": "bounce",
+    "affectionate": "tilt_left",
+    "playful": "tilt_right",
+    "pout": "still",
+    "thoughtful": "still",
+    "concerned": "still",
+    "wave": "still",
+    "thinking": "still",
+    "chat_open": "still",
+    "notification": "bounce"
+  },
+  "unavailable_artwork": [
+    "blink",
+    "eye-look-left",
+    "eye-look-right",
+    "mouth-expressions",
+    "arm-wave"
+  ],
+  "fallback_image": null
+}

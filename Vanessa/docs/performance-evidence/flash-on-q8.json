@@ -1,0 +1,489 @@
+{
+  "label": "flash-on-q8",
+  "ollama": {
+    "version": "0.40.15"
+  },
+  "context": 8192,
+  "temperature": 0,
+  "num_predict": 96,
+  "scope": "Actual Hub orchestrator/provider streaming path; synthetic disposable conversations; TTFT excludes browser/SSE delivery",
+  "rows": [
+    {
+      "case": "arithmetic",
+      "round": 0,
+      "wall_ms": 21407.0,
+      "ttft_ms": 7657.0,
+      "tokens_per_second": 0.29,
+      "output_tokens": 4,
+      "input_tokens": 1658,
+      "quality_pass": true,
+      "answer": "323",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 3314286591,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:47:51.3032572+05:30",
+            "size_vram": 3314286591,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "wall_ms": 21265.0,
+        "ttft_ms": 7547.0,
+        "load_ms": 6199.5959,
+        "prompt_eval_ms": 1245.244,
+        "context_length": 8192,
+        "keep_alive_seconds": 300,
+        "profile": "balanced",
+        "context_budget": {
+          "context_length": 8192,
+          "reserved_output_tokens": 96,
+          "estimated_input_tokens": 3339,
+          "estimated_remaining_tokens": 4757,
+          "estimated_tool_tokens": 0,
+          "history_turns_included": 0,
+          "history_turns_omitted": 0,
+          "memory_records": 0,
+          "project_sources": 0,
+          "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+        },
+        "input_tokens": 1658,
+        "output_tokens": 4,
+        "duration_ms": 21209,
+        "generation_ms": 13724
+      },
+      "context_budget": {
+        "context_length": 8192,
+        "reserved_output_tokens": 96,
+        "estimated_input_tokens": 3339,
+        "estimated_remaining_tokens": 4757,
+        "estimated_tool_tokens": 0,
+        "history_turns_included": 0,
+        "history_turns_omitted": 0,
+        "memory_records": 0,
+        "project_sources": 0,
+        "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+      }
+    },
+    {
+      "case": "code",
+      "round": 0,
+      "wall_ms": 468.0,
+      "ttft_ms": 187.0,
+      "tokens_per_second": 38.61,
+      "output_tokens": 10,
+      "input_tokens": 1663,
+      "quality_pass": true,
+      "answer": "def square(n):\n    return n * n",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 3314286591,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:47:51.7790327+05:30",
+            "size_vram": 3314286591,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "wall_ms": 438.0,
+        "ttft_ms": 172.0,
+        "load_ms": 20.3568,
+        "prompt_eval_ms": 61.291,
+        "context_length": 8192,
+        "keep_alive_seconds": 300,
+        "profile": "balanced",
+        "context_budget": {
+          "context_length": 8192,
+          "reserved_output_tokens": 96,
+          "estimated_input_tokens": 3359,
+          "estimated_remaining_tokens": 4737,
+          "estimated_tool_tokens": 0,
+          "history_turns_included": 0,
+          "history_turns_omitted": 0,
+          "memory_records": 0,
+          "project_sources": 0,
+          "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+        },
+        "input_tokens": 1663,
+        "output_tokens": 10,
+        "duration_ms": 387,
+        "generation_ms": 259
+      },
+      "context_budget": {
+        "context_length": 8192,
+        "reserved_output_tokens": 96,
+        "estimated_input_tokens": 3359,
+        "estimated_remaining_tokens": 4737,
+        "estimated_tool_tokens": 0,
+        "history_turns_included": 0,
+        "history_turns_omitted": 0,
+        "memory_records": 0,
+        "project_sources": 0,
+        "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+      }
+    },
+    {
+      "case": "identity",
+      "round": 0,
+      "wall_ms": 657.0,
+      "ttft_ms": 219.0,
+      "tokens_per_second": 40.0,
+      "output_tokens": 17,
+      "input_tokens": 1654,
+      "quality_pass": true,
+      "answer": "I'm Vanessa, your AI wife\u2014how's your day going, darling?",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 3314286591,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:47:52.4462984+05:30",
+            "size_vram": 3314286591,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "wall_ms": 625.0,
+        "ttft_ms": 203.0,
+        "load_ms": 34.8753,
+        "prompt_eval_ms": 49.67,
+        "context_length": 8192,
+        "keep_alive_seconds": 300,
+        "profile": "balanced",
+        "context_budget": {
+          "context_length": 8192,
+          "reserved_output_tokens": 96,
+          "estimated_input_tokens": 3341,
+          "estimated_remaining_tokens": 4755,
+          "estimated_tool_tokens": 0,
+          "history_turns_included": 0,
+          "history_turns_omitted": 0,
+          "memory_records": 0,
+          "project_sources": 0,
+          "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+        },
+        "input_tokens": 1654,
+        "output_tokens": 17,
+        "duration_ms": 559,
+        "generation_ms": 425
+      },
+      "context_budget": {
+        "context_length": 8192,
+        "reserved_output_tokens": 96,
+        "estimated_input_tokens": 3341,
+        "estimated_remaining_tokens": 4755,
+        "estimated_tool_tokens": 0,
+        "history_turns_included": 0,
+        "history_turns_omitted": 0,
+        "memory_records": 0,
+        "project_sources": 0,
+        "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+      }
+    },
+    {
+      "case": "arithmetic",
+      "round": 1,
+      "wall_ms": 328.0,
+      "ttft_ms": 203.0,
+      "tokens_per_second": 47.06,
+      "output_tokens": 4,
+      "input_tokens": 1658,
+      "quality_pass": true,
+      "answer": "323",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 3314286591,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:47:52.7595218+05:30",
+            "size_vram": 3314286591,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "wall_ms": 282.0,
+        "ttft_ms": 188.0,
+        "load_ms": 30.7376,
+        "prompt_eval_ms": 46.234,
+        "context_length": 8192,
+        "keep_alive_seconds": 300,
+        "profile": "balanced",
+        "context_budget": {
+          "context_length": 8192,
+          "reserved_output_tokens": 96,
+          "estimated_input_tokens": 3339,
+          "estimated_remaining_tokens": 4757,
+          "estimated_tool_tokens": 0,
+          "history_turns_included": 0,
+          "history_turns_omitted": 0,
+          "memory_records": 0,
+          "project_sources": 0,
+          "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+        },
+        "input_tokens": 1658,
+        "output_tokens": 4,
+        "duration_ms": 207,
+        "generation_ms": 85
+      },
+      "context_budget": {
+        "context_length": 8192,
+        "reserved_output_tokens": 96,
+        "estimated_input_tokens": 3339,
+        "estimated_remaining_tokens": 4757,
+        "estimated_tool_tokens": 0,
+        "history_turns_included": 0,
+        "history_turns_omitted": 0,
+        "memory_records": 0,
+        "project_sources": 0,
+        "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+      }
+    },
+    {
+      "case": "code",
+      "round": 1,
+      "wall_ms": 594.0,
+      "ttft_ms": 297.0,
+      "tokens_per_second": 41.32,
+      "output_tokens": 10,
+      "input_tokens": 1663,
+      "quality_pass": true,
+      "answer": "def square(n):\n    return n * n",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 3314286591,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:47:53.3409421+05:30",
+            "size_vram": 3314286591,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "wall_ms": 547.0,
+        "ttft_ms": 282.0,
+        "load_ms": 46.3149,
+        "prompt_eval_ms": 68.832,
+        "context_length": 8192,
+        "keep_alive_seconds": 300,
+        "profile": "balanced",
+        "context_budget": {
+          "context_length": 8192,
+          "reserved_output_tokens": 96,
+          "estimated_input_tokens": 3359,
+          "estimated_remaining_tokens": 4737,
+          "estimated_tool_tokens": 0,
+          "history_turns_included": 0,
+          "history_turns_omitted": 0,
+          "memory_records": 0,
+          "project_sources": 0,
+          "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+        },
+        "input_tokens": 1663,
+        "output_tokens": 10,
+        "duration_ms": 455,
+        "generation_ms": 242
+      },
+      "context_budget": {
+        "context_length": 8192,
+        "reserved_output_tokens": 96,
+        "estimated_input_tokens": 3359,
+        "estimated_remaining_tokens": 4737,
+        "estimated_tool_tokens": 0,
+        "history_turns_included": 0,
+        "history_turns_omitted": 0,
+        "memory_records": 0,
+        "project_sources": 0,
+        "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+      }
+    },
+    {
+      "case": "identity",
+      "round": 1,
+      "wall_ms": 671.0,
+      "ttft_ms": 218.0,
+      "tokens_per_second": 40.0,
+      "output_tokens": 17,
+      "input_tokens": 1654,
+      "quality_pass": true,
+      "answer": "I'm Vanessa, your AI wife\u2014how's your day going, darling?",
+      "residency": {
+        "models": [
+          {
+            "name": "qwen3:4b-instruct",
+            "model": "qwen3:4b-instruct",
+            "size": 3314286591,
+            "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-16T14:47:54.03788+05:30",
+            "size_vram": 3314286591,
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "metrics": {
+        "model": "qwen3:4b-instruct",
+        "wall_ms": 641.0,
+        "ttft_ms": 203.0,
+        "load_ms": 29.9716,
+        "prompt_eval_ms": 57.75,
+        "context_length": 8192,
+        "keep_alive_seconds": 300,
+        "profile": "balanced",
+        "context_budget": {
+          "context_length": 8192,
+          "reserved_output_tokens": 96,
+          "estimated_input_tokens": 3341,
+          "estimated_remaining_tokens": 4755,
+          "estimated_tool_tokens": 0,
+          "history_turns_included": 0,
+          "history_turns_omitted": 0,
+          "memory_records": 0,
+          "project_sources": 0,
+          "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+        },
+        "input_tokens": 1654,
+        "output_tokens": 17,
+        "duration_ms": 571,
+        "generation_ms": 425
+      },
+      "context_budget": {
+        "context_length": 8192,
+        "reserved_output_tokens": 96,
+        "estimated_input_tokens": 3341,
+        "estimated_remaining_tokens": 4755,
+        "estimated_tool_tokens": 0,
+        "history_turns_included": 0,
+        "history_turns_omitted": 0,
+        "memory_records": 0,
+        "project_sources": 0,
+        "method": "Conservative text estimate; complete turns/references; server truncate:false prevents silent eviction"
+      }
+    }
+  ],
+  "telemetry": {
+    "ram": {
+      "total_bytes": 16870146048,
+      "used_bytes": 14009802752,
+      "percent": 83.0
+    },
+    "uptime_seconds": 1446350.171,
+    "battery": {
+      "percent": 98,
+      "plugged_in": true
+    },
+    "sampled_at": "2026-11-16T09:12:54.282393+00:00",
+    "backend_process": {
+      "pid": 28216,
+      "working_set_bytes": 84205568,
+      "private_bytes": 65404928
+    },
+    "cpu_percent": null,
+    "cpu_status": "Awaiting two CPU samples or unsupported platform",
+    "cpu_model": "Intel(R) Core(TM) 5 210H",
+    "logical_cores": 12,
+    "storage": {
+      "total_bytes": 479244316672,
+      "used_bytes": 345856917504,
+      "percent": 72.2
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "percent": 94.0,
+      "vram_used_mib": 3516.0,
+      "vram_total_mib": 6144.0,
+      "temperature_c": 62.0
+    },
+    "cpu_temperature_c": null,
+    "temperature_status": "No reliable CPU temperature source configured",
+    "source": "Windows system APIs and fixed NVIDIA read-only query",
+    "collection_ms": 235.0
+  }
+}

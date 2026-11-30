@@ -1,0 +1,15 @@
+{
+  "persona_existing_preferences_and_artwork_unchanged": true,
+  "files": {
+    "desktop/src/assets/avatars/vanessa-companion-placeholder.svg": "8c845b6a43d785f8ed915b03fafd8e621bc117e347ce4bc42af50c6f4260cced",
+    "desktop/src/assets/avatars/vanessa-playful.svg": "6e793b33f290395e19d16c7780cff353de23bbf7790a16323e08be24fd41c360",
+    "desktop/src/assets/avatars/vanessa-portrait.svg": "f9a53b82ae2d7f487e6f2840b52a06be2c9843992fc3b19ecf943c8d0e912dfd",
+    "desktop/src/assets/avatars/vanessa-thoughtful.svg": "69889362ed2f582d8e17be18265e89411f3b9ba26881a776f6cd9d30ac69833a",
+    "desktop/src/assets/vanessa/character/avatar-manifest.json": "dba16013884bbb5d85715d077c871ed5b0f953769434849cfd742f2d47968b71",
+    "config/desktop-companion.json": "3eb974195e83bfc315ce9c0f3fa6a3a04e3262b0e4fba5a020e3518955a7dbcd",
+    "config/persona.yaml": "34210eba16afe1b70eb6e125cb5177720422bc8cc61caaa2e3015ac98c6bed18",
+    "config/settings.yaml": "ef0455f79d135caaffee7c4d0200473865f9099aeb4008882b144c35c2025b45",
+    "config/theme.json": "58fa1daa10341c29953253bfd3270ebf4537f13260bb0a1fc2334bf3acfbc2d9",
+    "config/visual-profile.json": "77028269f84346f3def607dcba814e6c60d80628b8c25eaafb63bb284ce881ff"
+  }
+}

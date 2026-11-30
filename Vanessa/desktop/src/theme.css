@@ -1,0 +1,28 @@
+:root {
+  --base: #1c1b22;
+  --sidebar: #19181f;
+  --raised: #26232d;
+  --hover: #322c3b;
+  --line: #c7b5cf26;
+  --text: #eee8f0;
+  --muted: #b8afbf;
+  --faint: #a398ad;
+  --lavender: #cdb2d5;
+  --pink: #d2a8b7;
+  --sage: #a4bfae;
+  --lavender-wash: #b69ac511;
+  --sage-wash: #a4bfae08;
+  --silver: #f2f1f7;
+  --violet: #93829f;
+  --deep-rose: #834657;
+  --crimson: #c52d4a;
+}
+:root[data-theme='rose'] {
+  --base: #211b1f;
+  --sidebar: #1c171b;
+  --raised: #2a2228;
+  --hover: #352b32;
+  --lavender: #d8b1c0;
+  --pink: #d9b6b9;
+  --lavender-wash: #d2a1b512;
+}

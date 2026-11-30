@@ -1,0 +1,14 @@
+{
+  "backend_authenticated": true,
+  "ollama_local_model_available": true,
+  "frontend_manifest_ready": true,
+  "duplicate_start_refused": true,
+  "private_data_not_served": true,
+  "no_native_compilation": true,
+  "logs": "C:\\Users\\shima\\Videos\\Private AI\\Vanessa\\.tmp\\hub-runtime-ed1ecb2c6e",
+  "frontend_and_backend_stopped": true,
+  "preexisting_ollama_preserved": true,
+  "token_absent_from_logs": true,
+  "token_absent_from_status": true,
+  "backend_graceful_shutdown": true
+}

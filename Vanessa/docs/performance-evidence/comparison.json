@@ -1,0 +1,72 @@
+{
+  "before": {
+    "context": 16384,
+    "footprint_gb": 5.392218191,
+    "vram_gb": 4.270084586,
+    "gpu_percent": 79.18975892197905,
+    "warm_wall_ms": 1331.04,
+    "warm_ttft_ms": 462.17,
+    "warm_tokens_per_second": 21.28,
+    "quality_checks": 6
+  },
+  "after": {
+    "context": 8192,
+    "footprint_gb": 3.877571133,
+    "vram_gb": 3.877571133,
+    "gpu_percent": 100.0,
+    "warm_wall_ms": 488.95,
+    "warm_ttft_ms": 195.94,
+    "warm_tokens_per_second": 39.22,
+    "quality_checks": 6
+  },
+  "ui_before": {
+    "seconds": 10,
+    "reducedMotion": true,
+    "task_ms": 31.472,
+    "script_ms": 19.989,
+    "js_heap_bytes": 5412992,
+    "dom_nodes": 934,
+    "initial_api_paths": [
+      "/health",
+      "/conversations",
+      "/model-status",
+      "/runs",
+      "/workspaces",
+      "/audit",
+      "/health",
+      "/model-status",
+      "/hub/telemetry",
+      "/hub/overview",
+      "/conversations"
+    ],
+    "project_idle_api_paths": [
+      "/hub/projects",
+      "/hub/projects",
+      "/workspaces",
+      "/conversations",
+      "/memories"
+    ]
+  },
+  "ui_after": {
+    "seconds": 10,
+    "reducedMotion": true,
+    "task_ms": 22.256999999999998,
+    "script_ms": 3.8609999999999998,
+    "js_heap_bytes": 4590860,
+    "dom_nodes": 952,
+    "initial_api_paths": [
+      "/health",
+      "/conversations",
+      "/model-status",
+      "/runs",
+      "/workspaces",
+      "/audit",
+      "/hub/telemetry",
+      "/hub/overview"
+    ],
+    "project_idle_api_paths": [
+      "/hub/projects"
+    ]
+  },
+  "method": "6 controlled synthetic Hub requests per configuration; three second-round warm samples. No browser delivery time in TTFT. UI: one 10-second reduced-motion observation per frozen/current build; identical disposable backend fixture."
+}

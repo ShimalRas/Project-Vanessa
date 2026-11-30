@@ -1,0 +1,120 @@
+{
+  "profile_version": 3,
+  "platform_version": "0.6",
+  "name": "Vanessa",
+  "art_direction": "Original adult anime/manhwa-inspired character; romantic, refined, intelligent, graceful, affectionate, and slightly ethereal.",
+  "hairstyle": "Long flowing hair to the lower back, soft layered waves, an off-center part, and face-framing strands.",
+  "hair_color": "silver-white",
+  "hair_color_hex": "#F2F1F7",
+  "eye_color": "vivid crimson red",
+  "eye_color_hex": "#C52D4A",
+  "facial_features": "Elegant mature feminine features, almond-shaped eyes, softly defined cheekbones, a tapered jaw, and a poised natural smile.",
+  "expression_style": "Warm but confident; attentive eye contact, relaxed brows, subtle smiles, and restrained expressive changes.",
+  "theme_colors": {
+    "silver_white": "#F2F1F7",
+    "crimson": "#C52D4A",
+    "pearl": "#E8E2E7",
+    "midnight_plum": "#1C1B20",
+    "raised_plum": "#242229",
+    "muted_mauve": "#B9A8C4",
+    "rose_mist": "#D2A8B7",
+    "lavender": "#CDB2D5",
+    "muted_violet": "#93829F",
+    "charcoal": "#1C1B20",
+    "deep_rose": "#834657"
+  },
+  "outfit_preset": "companion_pearl",
+  "outfit_presets": {
+    "companion_pearl": {
+      "label": "Pearl companion",
+      "description": "Pearl blouse with a soft draped cardigan, a small asymmetric silver hair clasp, and a restrained crimson pendant. Elegant adult proportions and a relaxed silhouette."
+    },
+    "coworker_plum": {
+      "label": "Plum coworker",
+      "description": "Tailored midnight-plum blazer over a pearl blouse, slim silver detailing, and the same crimson pendant and asymmetric hair clasp. Polished, comfortable, and ready for focused work."
+    },
+    "lavender_companion": {
+      "label": "Lavender chibi companion",
+      "description": "The canonical original chibi illustration: black/plum and lavender clothing, silver-white hair, crimson pendant, and silver detailing. The same outfit is used for all browser animation states."
+    }
+  },
+  "portrait_asset_path": "/avatars/vanessa-portrait.svg",
+  "full_body_asset_path": null,
+  "chibi_asset_path": "/avatars/vanessa-companion-placeholder.svg",
+  "display_mode": "portrait",
+  "avatar_size": "medium",
+  "visibility": {
+    "avatar": true,
+    "companion_panel": true
+  },
+  "expression_variants": {
+    "idle": {
+      "label": "Warm confidence",
+      "direction": "Relaxed brows, gentle closed-mouth smile, and steady welcoming eye contact.",
+      "portrait_asset_path": "/avatars/vanessa-portrait.svg"
+    },
+    "affectionate": {
+      "label": "Affectionate warmth",
+      "direction": "Gentle eye contact and a small fond smile; relaxed, mature, and welcoming.",
+      "portrait_asset_path": "/avatars/vanessa-portrait.svg"
+    },
+    "speaking-ready": {
+      "label": "Engaged explanation",
+      "direction": "Attentive gaze and a small natural mouth opening; poised, clear, and friendly.",
+      "portrait_asset_path": null
+    },
+    "listening-ready": {
+      "label": "Gentle attention",
+      "direction": "Slight head tilt, relaxed mouth, and an attentive, receptive gaze.",
+      "portrait_asset_path": null
+    },
+    "thoughtful": {
+      "label": "Thoughtful focus",
+      "direction": "Slightly lowered brows and a contemplative sideways glance, retaining calm confidence.",
+      "portrait_asset_path": "/avatars/vanessa-thoughtful.svg"
+    },
+    "happy": {
+      "label": "Quiet delight",
+      "direction": "Brighter eyes and a warm open smile, with a subtle lift through the cheeks.",
+      "portrait_asset_path": null
+    },
+    "playful": {
+      "label": "Affectionate wit",
+      "direction": "A small asymmetric smile and lightly raised brow; fond, intelligent, and self-assured.",
+      "portrait_asset_path": "/avatars/vanessa-playful.svg"
+    },
+    "concerned": {
+      "label": "Steady reassurance",
+      "direction": "Softened gaze, gently drawn brows, and a calm reassuring mouth without alarm or guilt.",
+      "portrait_asset_path": null
+    }
+  },
+  "modes": {
+    "companion": {
+      "outfit_preset": "companion_pearl",
+      "default_expression": "idle",
+      "preferred_expressions": [
+        "idle",
+        "affectionate",
+        "listening-ready",
+        "happy",
+        "playful",
+        "concerned"
+      ],
+      "direction": "Affectionate and romantic when welcomed; relaxed posture, soft eye contact, and gentle warmth."
+    },
+    "coworker": {
+      "outfit_preset": "coworker_plum",
+      "default_expression": "idle",
+      "preferred_expressions": [
+        "idle",
+        "thoughtful",
+        "speaking-ready",
+        "happy",
+        "concerned"
+      ],
+      "direction": "Elegant, intelligent, and capable; upright posture, direct eye contact, restrained smiles, and quiet confidence."
+    }
+  },
+  "chibi_outfit_preset": "lavender_companion"
+}

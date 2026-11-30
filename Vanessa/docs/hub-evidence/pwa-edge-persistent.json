@@ -1,0 +1,24 @@
+{
+  "manifestUrl": "http://127.0.0.1:1420/manifest.webmanifest",
+  "errors": {
+    "installabilityErrors": []
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/157.0.4341.42",
+    "revision": "@7b1486be4607d53d9f93841b7c776bc525ca74b7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "jsVersion": "15.7.11.4"
+  },
+  "installed": true,
+  "standalone": true,
+  "authenticatedBackendConnected": true,
+  "launch": {
+    "targetId": "02D3B2C1898F3ECF96E32A98B05BE3BB"
+  },
+  "osState": {
+    "badgeCount": 0,
+    "fileHandlers": []
+  },
+  "uninstalledAfterTest": true
+}

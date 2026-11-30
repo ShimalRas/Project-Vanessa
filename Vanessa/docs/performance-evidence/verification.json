@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "passed": 246,
+    "skipped": 4
+  },
+  "live_ollama": {
+    "passed": 3
+  },
+  "frontend": {
+    "passed": 24
+  },
+  "edge": {
+    "passed": 11
+  },
+  "production_build": "passed",
+  "ruff": "passed",
+  "prettier": "passed",
+  "native_compilation": false,
+  "windows_security_modified": false,
+  "cloud_inference": false,
+  "experimental_kv_cache_enabled_automatically": false
+}

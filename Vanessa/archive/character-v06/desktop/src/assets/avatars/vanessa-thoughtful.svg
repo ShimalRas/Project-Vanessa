@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <title>Vanessa — thoughtful portrait foundation</title>
+  <desc>An elegant adult woman with flowing silver-white hair, crimson eyes, a pearl blouse, and a plum wrap.</desc>
+  <defs>
+    <linearGradient id="back" x1="60" y1="40" x2="540" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#393044"/><stop offset="1" stop-color="#201C29"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#BDA0CA" stop-opacity=".23"/><stop offset="1" stop-color="#BDA0CA" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hair" x1="120" y1="180" x2="495" y2="730" gradientUnits="userSpaceOnUse"><stop stop-color="#FCF9FF"/><stop offset=".42" stop-color="#DBD8E8"/><stop offset=".76" stop-color="#B6ACC8"/><stop offset="1" stop-color="#E6E0EE"/></linearGradient>
+    <linearGradient id="hairShade" x1="112" y1="240" x2="402" y2="695" gradientUnits="userSpaceOnUse"><stop stop-color="#A197B6"/><stop offset="1" stop-color="#7C6F90"/></linearGradient>
+    <linearGradient id="skin" x1="220" y1="220" x2="379" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF0E9"/><stop offset=".7" stop-color="#F3D8D3"/><stop offset="1" stop-color="#DFB6BA"/></linearGradient>
+    <linearGradient id="fabric" x1="244" y1="480" x2="378" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#F3EAF0"/><stop offset="1" stop-color="#BEB2CB"/></linearGradient>
+    <linearGradient id="wrap" x1="120" y1="520" x2="467" y2="790" gradientUnits="userSpaceOnUse"><stop stop-color="#69536E"/><stop offset="1" stop-color="#393044"/></linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#631E3D"/><stop offset=".65" stop-color="#C52D4A"/><stop offset="1" stop-color="#EF6477"/></linearGradient>
+  </defs>
+  <path fill="url(#back)" d="M0 0h600v800H0z"/>
+  <ellipse cx="300" cy="304" rx="300" ry="350" fill="url(#aura)"/>
+  <path d="M93 416c-38-183 7-310 133-339C355 22 483 96 501 242c17 139-4 184 33 328 17 66 6 129-17 196H82c24-92-23-144-19-220 3-59 25-87 30-130Z" fill="url(#hairShade)"/>
+  <path d="M167 146c-51 70-43 182-43 275 0 100-57 185-26 309 18 35 28 47 15 70H52c26-72-17-147 6-236 27-103 13-184 33-299 13-75 37-106 76-119Z" fill="url(#hair)"/>
+  <path d="M426 139c64 47 66 139 60 251-8 137 37 167 29 259-4 53-18 107 21 151h-82c-36-64-7-135-18-203-16-100-35-152-22-260 10-82-27-141 12-198Z" fill="url(#hair)"/>
+  <path d="M111 316c-22 138 15 190-24 329-10 36-6 75 4 107M464 280c29 153-13 214 17 320 11 43 20 95 1 142" stroke="#FFF8FF" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+  <path d="M262 393v81l-47 37 85 96 86-97-47-37v-81" fill="url(#skin)"/>
+  <path d="M262 409c24 27 50 31 77 9v29c-27 12-52 7-77-13Z" fill="#CFA5B0" opacity=".5"/>
+  <path d="M205 498 132 524c-47 14-58 69-64 121L47 800h508l-23-155c-7-54-18-107-66-121l-73-26-93 52-95-52Z" fill="url(#fabric)"/>
+  <path d="m262 474 38 76-46 33-43-82 51-27Zm76 0-38 76 44 33 49-82-55-27Z" fill="#FFF5F7" stroke="#C6B9CD" stroke-width="2"/>
+  <path d="m131 524 80-23c-5 76 19 118 50 167-19 25-27 82-24 132H47l21-155c6-52 17-107 63-121Zm262-23 74 23c46 14 58 69 65 121l23 155H358c8-57 0-101-18-132 34-50 57-93 53-167Z" fill="url(#wrap)"/>
+  <path d="M115 570c18 93 47 139 98 189m272-190c-14 84-49 136-91 187" stroke="#AB8EA9" stroke-opacity=".45" stroke-width="2"/>
+  <path d="m260 477 40 54 39-54" stroke="#99869F" stroke-width="2"/>
+  <path d="m300 518 11 17-11 24-11-24 11-17Z" fill="#B72C4F" stroke="#E3B9CD" stroke-width="2"/>
+  <path d="m300 524 4 10-4 15-4-15 4-10Z" fill="#EF8098"/>
+  <path d="M182 229c-16-9-23 6-17 29 3 16 11 25 21 26m231-55c17-9 24 6 18 29-3 16-10 25-20 26" fill="#EAC8C9"/>
+  <path d="M179 195c2-66 63-99 122-99 65 0 116 38 119 104l-4 97c-4 45-17 76-45 102-24 23-46 34-71 38-23-4-48-15-72-38-27-26-40-57-44-102l-5-102Z" fill="url(#skin)" stroke="#B99CB7" stroke-width="1.5"/>
+  <path d="M184 234c26-14 48-52 57-91 40 59 113 63 179 80v-43c-5-61-59-105-122-106-71-1-125 43-132 106l18 54Z" fill="#C0B7D0"/>
+  <path d="M298 76c-78 4-139 41-146 129-3 63 12 95 5 156-8 69-27 115-19 176 10 70 35 117 14 185 41-23 59-75 50-133-12-81-15-114-2-180 14-74-1-112 8-159 8-41 27-65 42-104 48 49 95 55 142 81l38 17c-9-65-7-148-132-168Z" fill="url(#hair)"/>
+  <path d="M296 77c89-8 158 60 154 149-3 79-21 133-10 206 11 77 42 132 21 201-7 22-6 51 7 79-39-24-52-69-47-111 11-90-24-134-25-204-2-67 23-133 5-175-52-21-104-50-142-89 8-25 20-44 37-56Z" fill="url(#hair)"/>
+  <path d="M293 100c-52 0-106 28-116 91-6 38 0 66 0 91m129-177c62 12 111 47 120 100M236 151c-16 59-49 82-48 160-1 80-15 116-22 169m236-248c34 92-11 128 21 247" stroke="#FFFDFE" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M216 250q28-10 53 2" stroke="#8E6E8F" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M331 252q26-10 53-2" stroke="#8E6E8F" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M208 279q30-21 66 1c-14 23-44 24-66-1Zm120 1q33-22 66-1c-20 25-51 24-66 1Z" fill="#FFFAF6"/>
+  <ellipse cx="249" cy="281" rx="14" ry="18" fill="url(#iris)"/>
+  <ellipse cx="361" cy="281" rx="14" ry="18" fill="url(#iris)"/>
+  <ellipse cx="249" cy="279" rx="5.5" ry="12" fill="#461D37"/>
+  <ellipse cx="361" cy="279" rx="5.5" ry="12" fill="#461D37"/>
+  <circle cx="244" cy="274" r="4" fill="#FFF7F5"/><circle cx="356" cy="274" r="4" fill="#FFF7F5"/>
+  <circle cx="253" cy="289" r="2" fill="#F5ACB0"/><circle cx="365" cy="289" r="2" fill="#F5ACB0"/>
+  <path d="M207 278q31-23 68 2m52 0q35-23 68-2" stroke="#553549" stroke-width="4" stroke-linecap="round"/>
+  <path d="m207 278-7-7m194 7 7-7M216 298q24 10 47-1m74 0q24 11 46 0" stroke="#A16F87" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="m299 296-6 33q7 6 15 0" stroke="#C18E9B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M285 367q16-2 31 0" stroke="#A75F7A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M290 374q12 4 23-1" stroke="#FFF6F1" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="223" cy="327" rx="18" ry="5" fill="#DB8FA4" opacity=".15"/>
+  <ellipse cx="378" cy="327" rx="18" ry="5" fill="#DB8FA4" opacity=".15"/>
+  <path d="m425 218 18 20-18 20-9-20 9-20Z" fill="#EEEAF8" stroke="#A79AB9" stroke-width="2"/>
+  <path d="m425 226 10 12-10 12-4-12 4-12Z" fill="#B9A8CB"/>
+  <path d="m434 248 10 10-7 18-7-18 4-10Z" fill="#DAD1E7"/>
+  <path d="M170 420c-14 77-3 101-4 158-1 45-20 72-15 113m294-256c14 59 5 85 15 135" stroke="#F5EFF9" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+</svg>

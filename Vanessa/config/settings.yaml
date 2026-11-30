@@ -1,0 +1,52 @@
+# Environment variables (VANESSA_*) override .env, then this file, then defaults.
+inference_mode: local-only
+provider: ollama
+cloud_enabled: false
+ollama_url: http://127.0.0.1:11434
+model: qwen3:4b-instruct
+database_path: data/vanessa.sqlite3
+request_timeout: 180
+history_turns: 12
+max_input_chars: 12000
+max_context_chars: 24000
+num_ctx: 8192
+performance_profile: balanced
+keep_alive_seconds: 300
+num_predict: 768
+temperature: 0.7
+# Automatic extraction only creates unverified candidates; never auto-approves facts.
+automatic_memory_candidates: false
+memory_retrieval_enabled: true
+memory_token_budget: 768
+memory_max_results: 5
+tools_enabled: true
+# Only this project is approved by default; package defaults grant no filesystem roots.
+workspaces:
+  vanessa: .
+discover_vscode: true
+application_allowlist:
+  vscode: C:\Users\shima\AppData\Local\Programs\Microsoft VS Code\Code.exe
+  edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+  notepad: C:\Windows\System32\notepad.exe
+  calculator: C:\Windows\System32\calc.exe
+  steam: C:\Program Files (x86)\Steam\steam.exe
+tool_timeout_seconds: 8
+tool_request_timeout_seconds: 90
+tool_max_iterations: 3
+tool_max_calls: 6
+tool_max_file_bytes: 262144
+tool_max_output_chars: 8000
+# Initial releases deliberately support loopback inference only. No cloud fallback.
+
+# Computer interaction: explicit installed paths, no command arguments or auto-install.
+browser_allowlist:
+  edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+allow_default_browser: true
+default_browser: edge
+automatic_tools: []
+website_aliases:
+  youtube: https://www.youtube.com/
+  google: https://www.google.com/
+  github: https://github.com/
+  gmail: https://mail.google.com/
+  spotify: https://open.spotify.com/

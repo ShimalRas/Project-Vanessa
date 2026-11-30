@@ -1,0 +1,21 @@
+{
+  "seconds": 10,
+  "reducedMotion": true,
+  "task_ms": 22.256999999999998,
+  "script_ms": 3.8609999999999998,
+  "js_heap_bytes": 4590860,
+  "dom_nodes": 952,
+  "initial_api_paths": [
+    "/health",
+    "/conversations",
+    "/model-status",
+    "/runs",
+    "/workspaces",
+    "/audit",
+    "/hub/telemetry",
+    "/hub/overview"
+  ],
+  "project_idle_api_paths": [
+    "/hub/projects"
+  ]
+}

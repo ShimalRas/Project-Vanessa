@@ -39,6 +39,16 @@ describe('Companion chat', () => {
     await user.type(input, 'Keep this draft{Enter}');
     await waitFor(() => expect(input).toHaveValue('Keep this draft'));
   });
+  it('reports composer focus so the HUD can show its listening state', () => {
+    const onPresenceChange = vi.fn();
+    chat({ onPresenceChange });
+    const input = screen.getByLabelText('Message Vanessa');
+
+    fireEvent.focus(input);
+    fireEvent.blur(input);
+
+    expect(onPresenceChange.mock.calls).toEqual([[true], [false]]);
+  });
   it('shows cancellation and provisional status during streaming', async () => {
     const props = chat({ active: true, partial: 'A local response', draftMessage: 'Hi' });
     expect(screen.getByText(/Live draft/)).toBeInTheDocument();

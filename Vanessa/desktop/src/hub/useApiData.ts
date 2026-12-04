@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Api } from '../api';
 /** Sequential requests; polling pauses when hidden and aborts on unmount. */
 export function useApiData<T>(
@@ -11,6 +11,7 @@ export function useApiData<T>(
     [loading, setLoading] = useState(false),
     [revision, setRevision] = useState(0);
   const generation = useRef(0);
+  const refresh = useCallback(() => setRevision((n) => n + 1), []);
   useEffect(() => {
     if (!api || !enabled) return;
     const epoch = ++generation.current;
@@ -58,5 +59,5 @@ export function useApiData<T>(
       document.removeEventListener('visibilitychange', visible);
     };
   }, [api, path, interval, enabled, revision]);
-  return { value, error, loading, refresh: () => setRevision((n) => n + 1), setValue };
+  return { value, error, loading, refresh, setValue };
 }

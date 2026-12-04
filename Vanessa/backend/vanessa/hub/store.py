@@ -53,14 +53,61 @@ class HubStore:
             value["project_id"] = row["project_id"]
         return value
 
-    def list(self, kind, limit=200, offset=0):
+    def list(
+        self,
+        kind,
+        limit=200,
+        offset=0,
+        *,
+        query="",
+        status=None,
+        priority=None,
+        sort="updated",
+    ):
+        search_fields = {
+            "projects": ("name", "description", "notes"),
+            "tasks": ("title", "description"),
+        }[kind]
+        date_field = "deadline" if kind == "projects" else "due_date"
+        name_field = "name" if kind == "projects" else "title"
+        filters = []
+        params = {"limit": limit, "offset": offset}
+        query = query.strip()[:200]
+        if query:
+            escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            filters.append(
+                "("
+                + " OR ".join(
+                    f"COALESCE(json_extract(data, '$.{field}'), '') "
+                    "LIKE :query ESCAPE '\\' COLLATE NOCASE"
+                    for field in search_fields
+                )
+                + ")"
+            )
+            params["query"] = f"%{escaped}%"
+        if status:
+            filters.append("json_extract(data, '$.status') = :status")
+            params["status"] = status
+        if priority:
+            filters.append("json_extract(data, '$.priority') = :priority")
+            params["priority"] = priority
+
+        order_by = {
+            "updated": "updated_at DESC, id",
+            "name": f"json_extract(data, '$.{name_field}') COLLATE NOCASE, updated_at DESC, id",
+            "deadline": (
+                f"CASE WHEN COALESCE(json_extract(data, '$.{date_field}'), '') = '' "
+                f"THEN 1 ELSE 0 END, json_extract(data, '$.{date_field}'), updated_at DESC, id"
+            ),
+        }[sort]
+        where = " WHERE " + " AND ".join(filters) if filters else ""
         with self.engine.connect() as c:
             rows = c.execute(
                 text(
-                    f"SELECT * FROM {TABLES[kind]} ORDER BY updated_at DESC,id "
+                    f"SELECT * FROM {TABLES[kind]}{where} ORDER BY {order_by} "
                     "LIMIT :limit OFFSET :offset"
                 ),
-                {"limit": limit, "offset": offset},
+                params,
             ).mappings()
             return [self.unpack(r, kind) for r in rows]
 

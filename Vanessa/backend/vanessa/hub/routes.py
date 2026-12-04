@@ -1,5 +1,5 @@
 import time
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Query
@@ -87,9 +87,16 @@ def hub_routes(app):
 
     @router.get("/projects")
     def projects(
-        limit: Annotated[int, Query(ge=1, le=200)] = 200, offset: Annotated[int, Query(ge=0)] = 0
+        limit: Annotated[int, Query(ge=1, le=200)] = 200,
+        offset: Annotated[int, Query(ge=0)] = 0,
+        q: Annotated[str, Query(max_length=200)] = "",
+        status: Annotated[str | None, Query(max_length=32)] = None,
+        priority: Annotated[str | None, Query(max_length=32)] = None,
+        sort: Annotated[Literal["updated", "name", "deadline"], Query()] = "updated",
     ):
-        return store().list("projects", limit, offset)
+        return store().list(
+            "projects", limit, offset, query=q, status=status, priority=priority, sort=sort
+        )
 
     @router.get("/projects/{id}")
     def project(id: UUID):
@@ -153,9 +160,16 @@ def hub_routes(app):
 
     @router.get("/tasks")
     def tasks(
-        limit: Annotated[int, Query(ge=1, le=200)] = 200, offset: Annotated[int, Query(ge=0)] = 0
+        limit: Annotated[int, Query(ge=1, le=200)] = 200,
+        offset: Annotated[int, Query(ge=0)] = 0,
+        q: Annotated[str, Query(max_length=200)] = "",
+        status: Annotated[str | None, Query(max_length=32)] = None,
+        priority: Annotated[str | None, Query(max_length=32)] = None,
+        sort: Annotated[Literal["updated", "name", "deadline"], Query()] = "updated",
     ):
-        return store().list("tasks", limit, offset)
+        return store().list(
+            "tasks", limit, offset, query=q, status=status, priority=priority, sort=sort
+        )
 
     @router.get("/tasks/{id}")
     def task(id: UUID):

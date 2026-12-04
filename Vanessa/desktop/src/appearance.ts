@@ -4,10 +4,15 @@ import type { ThemeName } from './theme';
 export interface Appearance {
   theme: ThemeName;
   textSize: 'comfortable' | 'large';
-  quality: 'balanced' | 'low';
+  quality: 'high' | 'balanced' | 'low';
   reducedMotion: boolean;
   particles: boolean;
-  animationIntensity: 'subtle' | 'normal';
+  particleDensity: 'low' | 'balanced' | 'high';
+  animationIntensity: 'subtle' | 'normal' | 'high';
+  avatarVisible: boolean;
+  holographicIntensity: number;
+  hudEffects: boolean;
+  performanceDiagnostics: boolean;
   telemetryInterval: 5 | 10 | 30 | 60;
 }
 export const defaultAppearance: Appearance = {
@@ -15,8 +20,13 @@ export const defaultAppearance: Appearance = {
   textSize: 'comfortable',
   quality: 'balanced',
   reducedMotion: false,
-  particles: false,
+  particles: true,
+  particleDensity: 'balanced',
   animationIntensity: 'subtle',
+  avatarVisible: true,
+  holographicIntensity: 0.72,
+  hudEffects: true,
+  performanceDiagnostics: false,
   telemetryInterval: 10,
 };
 const storageKey = 'vanessa-appearance',
@@ -27,10 +37,23 @@ export function normalizeAppearance(value: unknown): Appearance {
   return {
     theme: s.theme === 'rose' ? 'rose' : 'lavender',
     textSize: s.textSize === 'large' ? 'large' : 'comfortable',
-    quality: s.quality === 'low' ? 'low' : 'balanced',
+    quality: s.quality === 'high' || s.quality === 'low' ? s.quality : 'balanced',
     reducedMotion: s.reducedMotion === true,
-    particles: s.particles === true,
-    animationIntensity: s.animationIntensity === 'normal' ? 'normal' : 'subtle',
+    particles: typeof s.particles === 'boolean' ? s.particles : defaultAppearance.particles,
+    particleDensity:
+      s.particleDensity === 'high' || s.particleDensity === 'low' ? s.particleDensity : 'balanced',
+    animationIntensity:
+      s.animationIntensity === 'high' || s.animationIntensity === 'normal'
+        ? s.animationIntensity
+        : 'subtle',
+    avatarVisible:
+      typeof s.avatarVisible === 'boolean' ? s.avatarVisible : defaultAppearance.avatarVisible,
+    holographicIntensity:
+      typeof s.holographicIntensity === 'number' && Number.isFinite(s.holographicIntensity)
+        ? Math.min(1.2, Math.max(0.3, s.holographicIntensity))
+        : defaultAppearance.holographicIntensity,
+    hudEffects: typeof s.hudEffects === 'boolean' ? s.hudEffects : defaultAppearance.hudEffects,
+    performanceDiagnostics: s.performanceDiagnostics === true,
     telemetryInterval: [5, 10, 30, 60].includes(Number(s.telemetryInterval))
       ? (Number(s.telemetryInterval) as Appearance['telemetryInterval'])
       : 10,
@@ -51,6 +74,9 @@ export function applyAppearance(value: Appearance, target: Document = document) 
   d.dataset.quality = value.quality;
   d.dataset.reducedMotion = String(value.reducedMotion);
   d.dataset.particles = String(value.particles);
+  d.dataset.particleDensity = value.particleDensity;
+  d.dataset.avatarVisible = String(value.avatarVisible);
+  d.dataset.hudEffects = String(value.hudEffects);
   d.dataset.intensity = value.animationIntensity;
   applyTheme(value.theme, target);
 }

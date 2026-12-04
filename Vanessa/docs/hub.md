@@ -93,6 +93,19 @@ an organizational browser policy.
   needs two samples. Missing sensors are unavailable; CPU temperature is currently
   unsupported. Polling is configurable and pauses while hidden; history is 30
   samples. Low-resource mode disables core motion and polls at least every 30 s.
+- **Holographic appearance:** the Hub renders an original procedural 3D bust through
+  local Three.js/WebGL, using a local SVG if WebGL is unavailable or its context is
+  lost. No model is downloaded or loaded from a remote origin. The procedural bust
+  is the current fallback model, not a rigged, artist-authored character; the
+  renderer accepts an optional same-origin GLB through `HologramFigure.modelUrl`.
+  State changes come from the actual local run lifecycle, approval state, composer
+  focus, workflow events and model connectivity. Input focus is explicitly not
+  microphone listening. Settings persist in the existing `vanessa-appearance`
+  browser preference and control quality, visibility, holographic intensity,
+  particle density, motion, HUD scanning and optional WebGL/FPS/frame-time
+  diagnostics. High/Balanced/Low profiles cap pixel ratio, frame rate and particles;
+  animation pauses when the page is hidden or the projection is off-screen, and
+  reduced-motion renders only on state changes.
 - **Intelligence:** verified installed local model selection without downloads,
   persisted model preference, actual context settings, request status/latency,
   Ollama-reported token counts and generation speed where reported. Context length

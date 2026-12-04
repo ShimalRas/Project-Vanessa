@@ -139,99 +139,126 @@ export function ProjectFocus({
         )}
         {busy && <p role="status">Working…</p>}
         {focus && (
-          <>
-            {focus.project.notes && (
-              <section>
-                <h3>Project notes</h3>
-                <p>{focus.project.notes}</p>
-              </section>
-            )}
-            <section>
-              <h3>Recent project tasks</h3>
-              {focus.tasks.length ? (
-                <ul>
-                  {focus.tasks.map((t) => (
-                    <li key={t.id}>
-                      {t.title} · {t.status.replaceAll('_', ' ')}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>No tasks linked.</p>
+          <details className="project-focus-context" open={!review}>
+            <summary>Project context · notes, tasks, files & history</summary>
+            <div className="project-focus-context-body">
+              {focus.project.notes && (
+                <section>
+                  <h3>Project notes</h3>
+                  <p>{focus.project.notes}</p>
+                </section>
               )}
-            </section>
-            {focus.project.workspace_id ? (
-              <>
-                <details>
-                  <summary>Project files and Git status</summary>
-                  <p>
-                    {focus.project.workspace_id} / {focus.project.repository_path || '.'}
-                  </p>
-                  {git?.status === 'success' ? (
+              <section>
+                <h3>Recent project tasks</h3>
+                {focus.tasks.length ? (
+                  <ul>
+                    {focus.tasks.map((t) => (
+                      <li key={t.id}>
+                        {t.title} · {t.status.replaceAll('_', ' ')}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>No tasks linked.</p>
+                )}
+              </section>
+              {focus.project.workspace_id ? (
+                <>
+                  <details>
+                    <summary>Project files and Git status</summary>
                     <p>
-                      Branch {git.data.branch} · {git.data.count} changed entries
+                      {focus.project.workspace_id} / {focus.project.repository_path || '.'}
                     </p>
-                  ) : (
-                    <p>{git?.message}</p>
-                  )}
-                  {files?.status === 'success' ? (
-                    <ul>
-                      {files.data.entries?.map((f) => (
-                        <li key={f.path}>{f.path}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>{files?.message}</p>
-                  )}
-                  {files?.data.truncated && <p>File listing truncated.</p>}
-                </details>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void load(() => api.send(base + '/edits', 'POST', { path }));
-                  }}
-                >
-                  <label>
-                    Document relative to project folder
-                    <input
-                      required
-                      maxLength={1024}
-                      disabled={busy}
-                      value={path}
-                      onChange={(e) => setPath(e.target.value)}
-                    />
-                  </label>
-                  <button className="secondary" disabled={busy}>
-                    Draft progress update
-                  </button>
-                </form>
-              </>
-            ) : (
-              <p>Edit the project and select an approved workspace to prepare a file update.</p>
-            )}
-            {!!focus.edits.length && (
-              <details>
-                <summary>Recent file reviews</summary>
-                <ul>
-                  {focus.edits.map((e) => (
-                    <li key={e.id}>
-                      <button
-                        className="text-button"
+                    {git?.status === 'success' ? (
+                      <p>
+                        Branch {git.data.branch} · {git.data.count} changed entries
+                      </p>
+                    ) : (
+                      <p>{git?.message}</p>
+                    )}
+                    {files?.status === 'success' ? (
+                      <ul>
+                        {files.data.entries?.map((f) => (
+                          <li key={f.path}>{f.path}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{files?.message}</p>
+                    )}
+                    {files?.data.truncated && <p>File listing truncated.</p>}
+                  </details>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void load(() => api.send(base + '/edits', 'POST', { path }));
+                    }}
+                  >
+                    <label>
+                      Document relative to project folder
+                      <input
+                        required
+                        maxLength={1024}
                         disabled={busy}
-                        onClick={() => void load(() => api.get(base + '/edits/' + e.id))}
-                      >
-                        {e.path} · {e.status}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </>
+                        value={path}
+                        onChange={(e) => setPath(e.target.value)}
+                      />
+                    </label>
+                    <button className="secondary" disabled={busy}>
+                      Draft progress update
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <p>Edit the project and select an approved workspace to prepare a file update.</p>
+              )}
+              {!!focus.edits.length && (
+                <details>
+                  <summary>Recent file reviews</summary>
+                  <ul>
+                    {focus.edits.map((e) => (
+                      <li key={e.id}>
+                        <button
+                          className="text-button"
+                          disabled={busy}
+                          onClick={() => void load(() => api.get(base + '/edits/' + e.id))}
+                        >
+                          {e.path} · {e.status}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          </details>
         )}
         {report && <ProgressSources api={api} projectId={projectId} data={report} busy={busy} />}
         {review && (
           <section aria-label="File edit review">
+            <h3>Review project update</h3>
+            <ol className="project-review-steps" aria-label="Project file review progress">
+              <li className="complete">
+                1. {review.progress ? 'Check sources' : 'Prepare proposal'}
+              </li>
+              <li
+                className={review.status === 'pending' ? '' : 'complete'}
+                aria-current={review.status === 'pending' ? 'step' : undefined}
+              >
+                2. Review exact diff
+              </li>
+              <li
+                className={
+                  ['applied', 'undone', 'discarded'].includes(review.status) ? 'complete' : ''
+                }
+                aria-current={['applying', 'undoing'].includes(review.status) ? 'step' : undefined}
+              >
+                3. Approve or discard
+              </li>
+            </ol>
+            <p>
+              Check included evidence and inspect the proposed file changes before choosing an
+              action.
+            </p>
             <h3>
               {review.workspace} / {focus?.project.repository_path || '.'} / {review.path}
             </h3>
@@ -280,7 +307,7 @@ export function ProjectFocus({
             <pre className="project-diff" aria-label="Proposed diff">
               {review.diff || 'The approved selection would leave the document bytes unchanged.'}
             </pre>
-            <div className="button-row">
+            <div className="button-row project-review-actions">
               {['pending', 'applying'].includes(review.status) && (
                 <button
                   className="primary"

@@ -1,7 +1,7 @@
 # VANESSA HUB · v0.9.1
 
 Vanessa Hub is a locally hosted, installable personal intelligence PWA. The neural
-HUD brings together your existing chat, affectionate persona, SQLite memory,
+HUD centers an original WebGL hologram around your existing chat, affectionate persona, SQLite memory,
 scoped development tools, real Windows telemetry, local model controls, projects,
 tasks, and approved Markdown/text knowledge sources.
 
@@ -12,7 +12,8 @@ protects the backend and stays in browser memory only.
 
 Native compilation is removed from this milestone. Tauri/Electron sources,
 original artwork and previous Application Control diagnostics are preserved.
-Animated characters are archived and absent from the active application.
+The Hub uses an original procedural 3D hologram with original SVG fallback artwork;
+it does not download avatar models or contact an external rendering service.
 Windows security protections have not been changed.
 
 v0.7.1 adds the **Performance Center**: persistent Eco/Balanced/Advanced/Extended

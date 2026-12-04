@@ -1,17 +1,71 @@
 import type { Overview, Telemetry } from './models';
 import { TelemetrySummary } from './TelemetrySummary';
-import { useEffect, useState } from 'react';
-import { NeuralCore } from './NeuralCore';
+import {
+  BookHeart,
+  BookOpen,
+  BriefcaseBusiness,
+  CheckSquare,
+  FolderCode,
+  MessageSquare,
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { coreLabels } from './neuralState';
 import type { CoreState } from './neuralState';
+import { HologramFigure } from './HologramFigure';
+import { hologramStateForCore, hologramStateLabels } from './hologramState';
+import type { RunState } from '../types';
 import type { Api } from '../api';
-import type { Audit, ModelStatus, Workspace } from '../types';
+import type { Audit, ModelStatus } from '../types';
 import type { ReactNode } from 'react';
+import { useApiData } from './useApiData';
+
+const hudFeatures = [
+  {
+    page: 'communication',
+    label: 'Chat',
+    description: 'Continue a conversation or start a new one with Vanessa.',
+    icon: MessageSquare,
+  },
+  {
+    page: 'projects',
+    label: 'Projects',
+    description: 'Explore project plans, milestones, and linked work.',
+    icon: BriefcaseBusiness,
+  },
+  {
+    page: 'tasks',
+    label: 'Tasks',
+    description: 'Review priorities and decide what to work on next.',
+    icon: CheckSquare,
+  },
+  {
+    page: 'memory',
+    label: 'Memory',
+    description: 'Browse the local context Vanessa can use in conversations.',
+    icon: BookHeart,
+  },
+  {
+    page: 'knowledge',
+    label: 'Knowledge',
+    description: 'Search documents indexed from your approved workspaces.',
+    icon: BookOpen,
+  },
+  {
+    page: 'workspace',
+    label: 'Workspace',
+    description: 'Manage approved folders and inspect local project files.',
+    icon: FolderCode,
+  },
+] as const;
+
 export function HubDashboard({
   api,
   model,
   state,
+  listening,
+  greetingKey = 0,
   toolName,
+  workflow,
   completionKey,
   chat,
   onNavigate,
@@ -19,11 +73,16 @@ export function HubDashboard({
   telemetry,
   telemetryError,
   overviewError,
+  onRefreshTelemetry,
+  onRefreshOverview,
 }: {
   api: Api;
   model: ModelStatus | null;
   state: CoreState;
+  listening: boolean;
+  greetingKey?: number;
   toolName?: string;
+  workflow?: RunState['workflow'];
   completionKey?: string;
   chat: ReactNode;
   onNavigate: (page: string) => void;
@@ -31,113 +90,151 @@ export function HubDashboard({
   telemetry: Telemetry | null;
   telemetryError: string;
   overviewError: string;
+  onRefreshTelemetry: () => void;
+  onRefreshOverview: () => void;
 }) {
   const activityLabel =
     state === 'tool_running' && toolName
       ? `${coreLabels[state]}: ${toolName.replaceAll('_', ' ')}`
       : coreLabels[state];
-  const [roots, setRoots] = useState<Workspace[]>([]),
-    [audit, setAudit] = useState<Audit[]>([]);
+  const [greeting, setGreeting] = useState(false);
+  const greetedKey = useRef(0);
+  const workflowActive =
+    !!workflow && !['completed', 'cancelled', 'failed'].includes(workflow.status);
   useEffect(() => {
-    const abort = new AbortController();
-    void api
-      .get<Workspace[]>('/workspaces', abort.signal)
-      .then(setRoots)
-      .catch(() => {});
-    return () => abort.abort();
-  }, [api]);
+    if (state !== 'standby' || listening || !model?.available) {
+      setGreeting(false);
+      return;
+    }
+    if (!greetingKey || greetedKey.current === greetingKey) {
+      return;
+    }
+    greetedKey.current = greetingKey;
+    setGreeting(true);
+    const timer = setTimeout(() => setGreeting(false), 1600);
+    return () => clearTimeout(timer);
+  }, [greetingKey, listening, model?.available, state]);
+  const visualState =
+    greeting && state === 'standby' && !listening
+      ? 'greeting'
+      : hologramStateForCore(state, listening, workflowActive);
+  const visualStateLabel = hologramStateLabels[visualState];
+  const audit = useApiData<Audit[]>(api, '/audit?limit=5');
+  const previousCompletion = useRef(completionKey);
   useEffect(() => {
-    const abort = new AbortController();
-    void api
-      .get<Audit[]>('/audit?limit=5', abort.signal)
-      .then(setAudit)
-      .catch(() => {});
-    return () => abort.abort();
-  }, [api, completionKey]);
+    if (completionKey && previousCompletion.current !== completionKey) audit.refresh();
+    previousCompletion.current = completionKey;
+  }, [completionKey, audit.refresh]);
   return (
     <div className="hub-dashboard">
-      <aside className="hub-left">
+      <aside className="hub-left" aria-label="System telemetry and workload">
         <section className="panel">
-          <span className="eyebrow">DEVELOPER ENVIRONMENT</span>
-          <h2>Your workspace</h2>
-          {roots.length ? (
-            roots.map((r) => (
-              <div className="hub-root" key={r.id}>
-                <strong>{r.id}</strong>
-                <small>{r.path}</small>
-              </div>
-            ))
-          ) : (
-            <p className="muted">No approved workspace retrieved.</p>
-          )}
-          <button className="text-button" onClick={() => onNavigate('workspace')}>
-            Explore workspace →
-          </button>
-        </section>
-        <section className="panel">
-          <span className="eyebrow">LOCAL SYSTEM</span>
-          <h2>System monitor</h2>
+          <div className="hub-panel-heading">
+            <span className="eyebrow">LOCAL HARDWARE</span>
+            <span className="hub-live-tag">LIVE</span>
+          </div>
+          <h2>System telemetry</h2>
           <TelemetrySummary value={telemetry} />
-          {telemetryError && <p className="field-help">Telemetry unavailable: {telemetryError}</p>}
+          {telemetryError && (
+            <p className="field-help" role="alert">
+              Telemetry unavailable: {telemetryError}{' '}
+              <button className="text-button" onClick={onRefreshTelemetry}>
+                Retry
+              </button>
+            </p>
+          )}
           <button className="text-button" onClick={() => onNavigate('system')}>
-            Open system monitor →
+            Open system monitor
           </button>
         </section>
-        <section className="panel">
-          <span className="eyebrow">YOUR ACTIVE WORK</span>
+        <section className="panel hub-workload-panel">
+          <span className="eyebrow">WORKLOAD</span>
           <h2>Projects & tasks</h2>
           <div className="hub-summary-counts">
             <strong>
               {overview?.projects ?? '—'}
-              <small>projects</small>
+              <small>tracked projects</small>
             </strong>
             <strong>
               {overview?.outstanding_tasks ?? '—'}
               <small>open tasks</small>
             </strong>
           </div>
+          <p className="hub-task-total">
+            {overview?.tasks ?? '—'} total tasks in your local workspace
+          </p>
+          {workflowActive && (
+            <p className="hub-current-work" role="status">
+              {workflow.project_name ?? 'Active workflow'}
+              {workflow.title ? ` · ${workflow.title}` : ''}
+            </p>
+          )}
           <button className="text-button" onClick={() => onNavigate('projects')}>
-            Open Project Center →
+            Project center
           </button>
           <button className="text-button" onClick={() => onNavigate('tasks')}>
-            Plan the next step →
+            Task center
           </button>
-          {overviewError && <p className="field-help">Records unavailable.</p>}
-        </section>
-        <section className="hub-quiet">
-          <span>✦</span>
-          <p>
-            Still your Vanessa.
-            <br />A little more possibility.
-          </p>
+          {overviewError && (
+            <p className="field-help" role="alert">
+              Project and task counts unavailable: {overviewError}{' '}
+              <button className="text-button" onClick={onRefreshOverview}>
+                Retry
+              </button>
+            </p>
+          )}
         </section>
       </aside>
       <div className="hub-center">
-        <section className="hub-neural-stage">
+        <section className="hub-neural-stage" data-state={visualState}>
           <div className="hub-stage-caption">
-            <span className="eyebrow">PERSONAL INTELLIGENCE / LOCAL FIRST</span>
-            <span className="hub-stage-version">V.09.1</span>
+            <span className="eyebrow">VANESSA / HOLOGRAPHIC INTELLIGENCE</span>
+            <span className={`hub-visual-state state-${visualState}`} role="status">
+              <span className="hub-state-dot" />
+              {visualStateLabel}
+            </span>
           </div>
-          <NeuralCore state={state} label={activityLabel} />
-          <div className="hub-core-caption">
-            <span className={`hub-state-dot state-${state}`} />
-            <strong>{activityLabel}</strong>
-            <p>Right here with you, darling.</p>
+          <div className="hub-feature-orbit" role="group" aria-label="Vanessa feature orbit">
+            <div className="hub-radial-field" aria-hidden="true">
+              <span className="hub-radial-ring ring-outer hub-hud-animation" />
+              <span className="hub-radial-ring ring-middle hub-hud-animation" />
+              <span className="hub-radial-ring ring-inner" />
+              <span className="hub-radial-ticks" />
+              <span className="hub-radial-sweep hub-hud-animation" />
+            </div>
+            <HologramFigure state={visualState} />
+            {hudFeatures.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <button
+                  className={`hub-feature-node hub-feature-node-${index + 1}`}
+                  key={feature.page}
+                  aria-label={`Open ${feature.label}`}
+                  title={feature.description}
+                  onClick={() => onNavigate(feature.page)}
+                >
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{feature.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="hub-stage-footer">
+            <span className="hub-stage-link">
+              <span className={`hub-link-dot${model?.available ? ' online' : ''}`} />
+              {model?.available ? 'LOCAL MODEL CONNECTED' : 'LOCAL MODEL UNAVAILABLE'}
+            </span>
+            <span className="hub-stage-activity">{activityLabel}</span>
           </div>
         </section>
-        <div className="hub-command">{chat}</div>
       </div>
       <aside className="hub-right">
-        <section className="panel">
-          <span className="eyebrow">INTELLIGENCE LINK</span>
-          <h2>
-            One Vanessa.
-            <br />
-            Entirely local.
-          </h2>
+        <section className="panel hub-link-card">
+          <span className="eyebrow">MODEL CONNECTION</span>
+          <h2>{model?.available ? 'Local intelligence link' : 'Model connection offline'}</h2>
           <dl className="setting-facts">
             <dt>Provider</dt>
-            <dd>Ollama</dd>
+            <dd>{model?.provider ?? 'Ollama'}</dd>
             <dt>Model</dt>
             <dd>
               <code>{model?.model ?? 'Not retrieved'}</code>
@@ -147,21 +244,35 @@ export function HubDashboard({
             <dt>Cloud / fallback</dt>
             <dd>Disabled</dd>
           </dl>
+          <div className={`hub-intelligence-status state-${visualState}`} data-state={visualState}>
+            <span className="eyebrow">INTELLIGENCE STATUS</span>
+            <strong>{visualStateLabel}</strong>
+            <small>{activityLabel}</small>
+          </div>
           <button className="text-button" onClick={() => onNavigate('intelligence')}>
-            Intelligence controls →
+            Intelligence controls
           </button>
         </section>
         <section className="panel">
-          <span className="eyebrow">VERIFIED EXECUTIONS</span>
-          <h2>Recent activity</h2>
-          {overview?.activity.length ? (
-            overview.activity.slice(0, 5).map((a) => (
+          <span className="eyebrow">TOOL REGISTRY</span>
+          <h2>Recent tool executions</h2>
+          {audit.error && (
+            <p className="field-help" role="alert">
+              Could not refresh tool executions: {audit.error}{' '}
+              <button className="text-button" onClick={audit.refresh}>
+                Retry
+              </button>
+            </p>
+          )}
+          {audit.value?.length ? (
+            audit.value.map((a) => (
               <div className="hub-activity" key={a.id}>
-                <span className="status-dot" />
+                <span className={`status-dot status-${a.status}`} />
                 <div>
-                  <strong>{a.kind.replaceAll('_', ' ')}</strong>
+                  <strong>{a.tool.replaceAll('_', ' ')}</strong>
                   <small>
-                    {new Date(a.created_at).toLocaleTimeString([], {
+                    {a.status} ·{' '}
+                    {new Date(a.timestamp).toLocaleTimeString([], {
                       hour: '2-digit',
                       minute: '2-digit',
                     })}
@@ -169,25 +280,17 @@ export function HubDashboard({
                 </div>
               </div>
             ))
-          ) : audit.length ? (
-            audit.map((a) => (
-              <div className="hub-activity" key={a.id}>
-                <span className="status-dot" />
-                <div>
-                  <strong>{a.tool.replaceAll('_', ' ')}</strong>
-                  <small>{a.status}</small>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="muted">No activity retrieved.</p>
+          ) : audit.loading && !audit.value ? (
+            <p role="status">Loading recent activity…</p>
+          ) : audit.error ? null : (
+            <p className="muted">No recent tool executions.</p>
           )}
           <button className="text-button" onClick={() => onNavigate('tools')}>
-            Tools & activity →
+            Tools & activity
           </button>
         </section>
         <section className="panel">
-          <span className="eyebrow">PERSISTENT CONTEXT</span>
+          <span className="eyebrow">MEMORY STATUS</span>
           <h2>Memory & knowledge</h2>
           <div className="hub-summary-counts">
             <strong>
@@ -199,19 +302,32 @@ export function HubDashboard({
               <small>indexed documents</small>
             </strong>
           </div>
+          {overviewError && (
+            <p className="field-help" role="alert">
+              Memory and knowledge status unavailable: {overviewError}{' '}
+              <button className="text-button" onClick={onRefreshOverview}>
+                Retry
+              </button>
+            </p>
+          )}
           <button className="text-button" onClick={() => onNavigate('memory')}>
-            Manage memory →
+            Manage memory
           </button>
           <button className="text-button" onClick={() => onNavigate('knowledge')}>
-            Explore Knowledge Vault →
+            Knowledge vault
           </button>
         </section>
-        <div className="hub-local-seal">
-          LOCAL INFERENCE
-          <br />
-          <span>No cloud routing. No paid API.</span>
-        </div>
       </aside>
+      <section className="hub-communication-dock" aria-label="Communication interface">
+        <div className="hub-dock-heading">
+          <span className="eyebrow">COMMUNICATION CHANNEL</span>
+          <span className={`hub-dock-state state-${visualState}`}>
+            <span className="hub-state-dot" />
+            {visualStateLabel}
+          </span>
+        </div>
+        <div className="hub-dock-chat">{chat}</div>
+      </section>
     </div>
   );
 }

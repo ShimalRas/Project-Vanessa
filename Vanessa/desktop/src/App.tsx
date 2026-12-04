@@ -43,17 +43,37 @@ import type {
   RunState,
 } from './types';
 const navigation = [
-  { id: 'hub' as Page, label: 'Hub', icon: House },
-  { id: 'communication' as Page, label: 'Communication', icon: MessageSquare },
-  { id: 'workspace' as Page, label: 'Workspace', icon: FolderCode },
-  { id: 'memory' as Page, label: 'Memory center', icon: BookHeart },
-  { id: 'projects' as Page, label: 'Projects', icon: BriefcaseBusiness },
-  { id: 'knowledge' as Page, label: 'Knowledge', icon: BookOpen },
-  { id: 'tasks' as Page, label: 'Task Center', icon: CheckSquare },
-  { id: 'tools' as Page, label: 'Tools', icon: Activity },
-  { id: 'performance' as Page, label: 'Performance', icon: Gauge },
-  { id: 'system' as Page, label: 'System Monitor', icon: Monitor },
-  { id: 'settings' as Page, label: 'Settings', icon: Settings2 },
+  {
+    group: 'Start',
+    items: [
+      { id: 'hub' as Page, label: 'Hub', icon: House },
+      { id: 'communication' as Page, label: 'Communication', icon: MessageSquare },
+    ],
+  },
+  {
+    group: 'Work',
+    items: [
+      { id: 'projects' as Page, label: 'Projects', icon: BriefcaseBusiness },
+      { id: 'tasks' as Page, label: 'Task Center', icon: CheckSquare },
+      { id: 'workspace' as Page, label: 'Workspace', icon: FolderCode },
+    ],
+  },
+  {
+    group: 'Knowledge',
+    items: [
+      { id: 'memory' as Page, label: 'Memory center', icon: BookHeart },
+      { id: 'knowledge' as Page, label: 'Knowledge', icon: BookOpen },
+    ],
+  },
+  {
+    group: 'System',
+    items: [
+      { id: 'tools' as Page, label: 'Tools', icon: Activity },
+      { id: 'performance' as Page, label: 'Performance', icon: Gauge },
+      { id: 'system' as Page, label: 'System Monitor', icon: Monitor },
+      { id: 'settings' as Page, label: 'Settings', icon: Settings2 },
+    ],
+  },
 ];
 const MemoryCenter = lazy(() =>
   import('./components/MemoryCenter').then((m) => ({ default: m.MemoryCenter })),
@@ -96,6 +116,8 @@ export default function App() {
   const [lastFinish, setLastFinish] = useState<RunState | null>(null);
   const sendLock = useRef(false);
   const [sidebar, setSidebar] = useState(false);
+  const [composerFocused, setComposerFocused] = useState(false);
+  const [greetingKey, setGreetingKey] = useState(0);
   const [prepared, setPrepared] = useState<{ text: string; revision: number }>({
     text: '',
     revision: 0,
@@ -160,6 +182,8 @@ export default function App() {
     if (active[0]) {
       setSelected(active[0].conversation_id);
       job.attach(active[0]);
+    } else {
+      setGreetingKey((value) => value + 1);
     }
   }
   async function select(id: string) {
@@ -370,6 +394,7 @@ export default function App() {
       onSend={send}
       onCancel={() => void job.cancel()}
       onNew={() => void newConversation()}
+      onPresenceChange={setComposerFocused}
       compact={page === 'hub'}
     />
   );
@@ -379,23 +404,29 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <aside className={`hub-rail ${sidebar ? 'open' : ''}`} aria-label="Main navigation">
+      <aside className={`hub-rail ${sidebar ? 'open' : ''}`} aria-label="Navigation sidebar">
         <div className="hub-logo">VH</div>
-        <nav className="hub-nav">
-          {navigation.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              title={label}
-              aria-label={label}
-              className={page === id ? 'selected' : ''}
-              onClick={() => {
-                setPage(id);
-                setSidebar(false);
-              }}
-            >
-              <Icon size={18} />
-              <span>{label}</span>
-            </button>
+        <nav className="hub-nav" aria-label="Main navigation">
+          {navigation.map(({ group, items }) => (
+            <div className="hub-nav-group" key={group} role="group" aria-label={group}>
+              <span>{group}</span>
+              {items.map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  title={label}
+                  aria-label={label}
+                  aria-current={page === id ? 'page' : undefined}
+                  className={page === id ? 'selected' : ''}
+                  onClick={() => {
+                    setPage(id);
+                    setSidebar(false);
+                  }}
+                >
+                  <Icon size={18} />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
         <button
@@ -503,13 +534,18 @@ export default function App() {
               api={api}
               model={model}
               state={coreState}
+              listening={composerFocused}
+              greetingKey={greetingKey}
               toolName={job.run?.tool_name}
+              workflow={job.run?.workflow}
               completionKey={lastFinish?.id}
               chat={chat}
               overview={overview.value}
               telemetry={telemetry.value}
               telemetryError={telemetry.error}
               overviewError={overview.error}
+              onRefreshTelemetry={telemetry.refresh}
+              onRefreshOverview={overview.refresh}
               onNavigate={(value) => setPage(value as Page)}
             />
           ) : page === 'communication' ? (

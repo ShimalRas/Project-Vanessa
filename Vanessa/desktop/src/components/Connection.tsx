@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { Api, API_URL } from '../api';
-import { NeuralCore } from '../hub/NeuralCore';
+import vanessaHologram from '../assets/avatars/vanessa-hologram.svg';
 
 export function Connection({ onConnect }: { onConnect: (api: Api) => Promise<void> }) {
   const [token, setToken] = useState('');
@@ -25,7 +25,10 @@ export function Connection({ onConnect }: { onConnect: (api: Api) => Promise<voi
     <main className="connection-screen">
       <div className="connection-art">
         <span className="eyebrow">VANESSA HUB · PERSONAL INTELLIGENCE</span>
-        <NeuralCore state="offline" />
+        <figure className="connection-avatar">
+          <img src={vanessaHologram} alt="Vanessa as a translucent holographic AI projection" />
+          <figcaption>LOCAL · PRIVATE · HERE WITH YOU</figcaption>
+        </figure>
         <h1>
           Your intelligence,
           <br />

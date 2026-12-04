@@ -31,6 +31,7 @@ export function Chat({
   onSend,
   onCancel,
   onNew,
+  onPresenceChange,
   compact = false,
   stage,
   prepared,
@@ -58,6 +59,7 @@ export function Chat({
   onSend: (text: string) => Promise<void>;
   onCancel: () => void;
   onNew: () => void;
+  onPresenceChange?: (active: boolean) => void;
 }) {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
@@ -340,6 +342,8 @@ export function Chat({
             ref={input}
             value={text}
             onChange={(event) => setText(event.target.value)}
+            onFocus={() => onPresenceChange?.(true)}
+            onBlur={() => onPresenceChange?.(false)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();

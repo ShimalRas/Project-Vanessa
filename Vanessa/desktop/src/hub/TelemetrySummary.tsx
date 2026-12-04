@@ -44,7 +44,11 @@ export function TelemetrySummary({ value }: { value: Telemetry | null }) {
             : undefined
         }
       />
-      <Meter label="GPU" value={value?.gpu.percent} />
+      <Meter
+        label="GPU"
+        value={value?.gpu.percent}
+        detail={value?.gpu.available ? value.gpu.name : value?.gpu.reason}
+      />
       {value && (
         <p className="field-help">Sampled {new Date(value.sampled_at).toLocaleTimeString()}</p>
       )}

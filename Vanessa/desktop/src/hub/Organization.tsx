@@ -51,12 +51,25 @@ export function Organization({
   const [focused, setFocused] = useState<string | null>(null);
   const [offset, setOffset] = useState(0),
     [query, setQuery] = useState(''),
+    [searchTerm, setSearchTerm] = useState(''),
+    [statusFilter, setStatusFilter] = useState('all'),
+    [priorityFilter, setPriorityFilter] = useState('all'),
+    [sort, setSort] = useState('updated'),
     [editing, setEditing] = useState<string | null>(null),
     [draft, setDraft] = useState<Draft>(() => blank(kind)),
     [busy, setBusy] = useState(false),
     [formError, setFormError] = useState(''),
     [deleting, setDeleting] = useState<Project | Task | null>(null);
-  const records = useApiData<(Project | Task)[]>(api, `/hub/${kind}?limit=26&offset=${offset}`),
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSearchTerm(query.trim()), 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+  const params = new URLSearchParams({ limit: '26', offset: String(offset) });
+  if (searchTerm) params.set('q', searchTerm);
+  if (statusFilter !== 'all') params.set('status', statusFilter);
+  if (priorityFilter !== 'all') params.set('priority', priorityFilter);
+  if (sort !== 'updated') params.set('sort', sort);
+  const records = useApiData<(Project | Task)[]>(api, `/hub/${kind}?${params}`),
     projects = useApiData<Project[]>(api, '/hub/projects', { enabled: kind === 'tasks' }),
     roots = useApiData<Workspace[]>(api, '/workspaces', {
       enabled: kind === 'projects' && editing !== null,
@@ -72,6 +85,10 @@ export function Organization({
     setFocused(null);
     setEditing(null);
     setQuery('');
+    setSearchTerm('');
+    setStatusFilter('all');
+    setPriorityFilter('all');
+    setSort('updated');
     setDraft(blank(kind));
   }, [kind]);
   function edit(row: Project | Task | null) {
@@ -192,9 +209,21 @@ export function Organization({
   );
   const options = (values: string[]) =>
     values.map((value) => ({ value, label: value.replaceAll('_', ' ') }));
-  const shown = (records.value ?? [])
-    .slice(0, 25)
-    .filter((r) => JSON.stringify(r).toLowerCase().includes(query.toLowerCase()));
+  const shown = (records.value ?? []).slice(0, 25);
+  const hasFilters =
+    !!query.trim() || statusFilter !== 'all' || priorityFilter !== 'all' || sort !== 'updated';
+  const statusOptions =
+    kind === 'projects'
+      ? ['planned', 'active', 'paused', 'completed', 'archived']
+      : ['todo', 'in_progress', 'blocked', 'done'];
+  function clearFilters() {
+    setOffset(0);
+    setQuery('');
+    setSearchTerm('');
+    setStatusFilter('all');
+    setPriorityFilter('all');
+    setSort('updated');
+  }
   return (
     <section aria-label={kind === 'projects' ? 'Project Center' : 'Task Center'}>
       <div className="page-heading">
@@ -216,14 +245,80 @@ export function Organization({
           {records.error}
         </p>
       )}
-      <label className="search-box">
-        <input
-          aria-label={`Search ${kind}`}
-          placeholder={`Search this page of ${kind}…`}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </label>
+      <div className="hub-record-controls">
+        <label className="search-box">
+          <input
+            aria-label={`Search all ${kind}`}
+            placeholder={`Search all ${kind}…`}
+            maxLength={200}
+            value={query}
+            onChange={(e) => {
+              setOffset(0);
+              setQuery(e.target.value);
+            }}
+          />
+        </label>
+        <label>
+          Status
+          <select
+            aria-label={`Filter ${kind} by status`}
+            value={statusFilter}
+            onChange={(e) => {
+              setOffset(0);
+              setStatusFilter(e.target.value);
+            }}
+          >
+            <option value="all">All statuses</option>
+            {statusOptions.map((value) => (
+              <option value={value} key={value}>
+                {value.replaceAll('_', ' ')}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Priority
+          <select
+            aria-label={`Filter ${kind} by priority`}
+            value={priorityFilter}
+            onChange={(e) => {
+              setOffset(0);
+              setPriorityFilter(e.target.value);
+            }}
+          >
+            <option value="all">All priorities</option>
+            {['low', 'normal', 'high', 'urgent'].map((value) => (
+              <option value={value} key={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select
+            aria-label={`Sort ${kind}`}
+            value={sort}
+            onChange={(e) => {
+              setOffset(0);
+              setSort(e.target.value);
+            }}
+          >
+            <option value="updated">Recently updated</option>
+            <option value="name">Name A–Z</option>
+            <option value="deadline">Due date</option>
+          </select>
+        </label>
+      </div>
+      {records.error && (
+        <p role="alert" className="error-banner">
+          Could not load {kind}: {records.error}{' '}
+          <button className="text-button" onClick={records.refresh}>
+            Retry
+          </button>
+        </p>
+      )}
+      {records.loading && !records.value && <p role="status">Loading {kind}…</p>}
       <div className="hub-record-grid">
         {shown.map((row) => (
           <article className="panel hub-record" key={row.id}>
@@ -284,9 +379,18 @@ export function Organization({
           </article>
         ))}
       </div>
-      {!records.loading && !shown.length && (
+      {!records.loading && !records.error && !shown.length && (
         <div className="hub-empty">
-          <p>No {kind} found on this page. Create a record when you’re ready.</p>
+          <p>
+            {hasFilters
+              ? `No ${kind} match this search and these filters.`
+              : `No ${kind} yet. Create a record when you’re ready.`}
+          </p>
+          {hasFilters && (
+            <button className="secondary" onClick={clearFilters}>
+              Clear filters
+            </button>
+          )}
         </div>
       )}
       <div className="button-row">

@@ -16,7 +16,7 @@ export function HubAppearanceSettings() {
   return (
     <section className="panel" aria-label="Hub appearance settings">
       <div className="panel-heading">
-        <h2>Neural interface</h2>
+        <h2>Holographic appearance</h2>
         <span className="badge">LOCAL PREFERENCES</span>
       </div>
       <div className="hub-core-preview">
@@ -39,13 +39,28 @@ export function HubAppearanceSettings() {
         </button>
       </div>
       <label className="select-row">
-        Visual quality
+        Rendering quality
         <select
           value={value.quality}
           onChange={(e) => change({ quality: e.target.value as Appearance['quality'] })}
         >
+          <option value="high">High</option>
           <option value="balanced">Balanced</option>
           <option value="low">Low-resource mode</option>
+        </select>
+      </label>
+      <label className="select-row">
+        Particle density
+        <select
+          value={value.particleDensity}
+          disabled={!value.particles || value.quality === 'low'}
+          onChange={(e) =>
+            change({ particleDensity: e.target.value as Appearance['particleDensity'] })
+          }
+        >
+          <option value="low">Low</option>
+          <option value="balanced">Balanced</option>
+          <option value="high">High</option>
         </select>
       </label>
       <label className="select-row">
@@ -58,7 +73,32 @@ export function HubAppearanceSettings() {
         >
           <option value="subtle">Subtle</option>
           <option value="normal">Normal</option>
+          <option value="high">High</option>
         </select>
+      </label>
+      <label className="preference-control">
+        <span>
+          <strong>Holographic intensity</strong>
+          <small>{Math.round(value.holographicIntensity * 100)}%</small>
+        </span>
+        <input
+          aria-label="Holographic intensity"
+          type="range"
+          min={30}
+          max={120}
+          step={5}
+          value={Math.round(value.holographicIntensity * 100)}
+          onChange={(e) => change({ holographicIntensity: Number(e.target.value) / 100 })}
+        />
+      </label>
+      <label className="toggle-row">
+        <span>Show Vanessa’s hologram</span>
+        <input
+          aria-label="Show Vanessa's hologram"
+          type="checkbox"
+          checked={value.avatarVisible}
+          onChange={(e) => change({ avatarVisible: e.target.checked })}
+        />
       </label>
       <label className="toggle-row">
         <span>Reduced motion</span>
@@ -70,15 +110,36 @@ export function HubAppearanceSettings() {
         />
       </label>
       <label className="toggle-row">
+        <span>HUD scanning effects</span>
+        <input
+          aria-label="HUD scanning effects"
+          type="checkbox"
+          checked={value.hudEffects}
+          onChange={(e) => change({ hudEffects: e.target.checked })}
+        />
+      </label>
+      <label className="toggle-row">
         <span>
-          Decorative particles<small>Five SVG points; disabled in low-resource mode.</small>
+          Holographic particles<small>Particle count follows rendering quality.</small>
         </span>
         <input
-          aria-label="Decorative particles"
+          aria-label="Holographic particles"
           type="checkbox"
           checked={value.particles}
           disabled={value.quality === 'low'}
           onChange={(e) => change({ particles: e.target.checked })}
+        />
+      </label>
+      <label className="toggle-row">
+        <span>
+          <strong>Performance diagnostics</strong>
+          <small>Show WebGL status, FPS, and approximate frame time.</small>
+        </span>
+        <input
+          aria-label="Performance diagnostics"
+          type="checkbox"
+          checked={value.performanceDiagnostics}
+          onChange={(e) => change({ performanceDiagnostics: e.target.checked })}
         />
       </label>
       <label className="select-row">
@@ -125,8 +186,9 @@ export function HubAppearanceSettings() {
         </p>
       )}
       <p className="field-help">
-        Low-resource mode stops core motion and uses at least 30-second telemetry polling. System
-        reduced-motion settings are always respected. Visual activity never invokes the model.
+        Rendering stays local. Low-resource mode reduces frame rate and particles and uses at least
+        30-second telemetry polling. System reduced-motion settings are always respected. Visual
+        activity never invokes the model.
       </p>
     </section>
   );

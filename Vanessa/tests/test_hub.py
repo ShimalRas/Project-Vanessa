@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from vanessa.api.app import create_app
 from vanessa.api.runs import Run
 from vanessa.hub.knowledge import KnowledgeVault
-from vanessa.hub.schemas import ProjectInput
+from vanessa.hub.schemas import ProjectInput, TaskInput
 from vanessa.hub.store import HubStore
 from vanessa.hub.telemetry import Telemetry
 from vanessa.tools.runtime import build_tool_runtime
@@ -76,6 +76,46 @@ def test_hub_crud_persists_and_unlinks_without_deleting_conversations(runtime):
             api.get("/hub/telemetry", headers={"Authorization": "Bearer wrong"}).status_code == 401
         )
         assert api.get("/hub/overview").headers["cache-control"] == "no-store"
+
+
+def test_project_and_task_search_filters_and_sorting_are_server_side(runtime):
+    store = HubStore(runtime.engine)
+    for index in range(30):
+        store.save(
+            "projects",
+            ProjectInput(name=f"Noise {index:02}").model_dump(mode="json"),
+        )
+    target = store.save(
+        "projects",
+        ProjectInput(
+            name="Needle 100% project", status="active", priority="high", notes="Searchable notes"
+        ).model_dump(mode="json"),
+    )
+    store.save(
+        "projects",
+        ProjectInput(name="Needle 100X project", status="active", priority="high").model_dump(
+            mode="json"
+        ),
+    )
+    task = store.save(
+        "tasks",
+        TaskInput(title="Needle task", status="blocked", priority="urgent").model_dump(mode="json"),
+    )
+
+    with client(runtime) as api:
+        projects = api.get("/hub/projects?limit=200&q=100%25").json()
+        assert [project["id"] for project in projects] == [target["id"]]
+        filtered = api.get(
+            "/hub/projects?limit=200&q=needle&status=active&priority=high&sort=name"
+        ).json()
+        assert {project["id"] for project in filtered} == {
+            target["id"],
+            next(p["id"] for p in store.list("projects") if p["name"] == "Needle 100X project"),
+        }
+        sorted_projects = api.get("/hub/projects?limit=2&q=Noise&sort=name").json()
+        assert [project["name"] for project in sorted_projects] == ["Noise 00", "Noise 01"]
+        tasks = api.get("/hub/tasks?limit=200&q=needle&status=blocked&priority=urgent").json()
+        assert [row["id"] for row in tasks] == [task["id"]]
 
 
 def test_knowledge_scoped_index_preview_reindex_and_remove(runtime, tmp_path):

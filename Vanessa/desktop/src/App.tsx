@@ -7,6 +7,7 @@ import { InstallApp } from './hub/InstallApp';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Activity,
+  ArrowLeft,
   Gauge,
   BookHeart,
   BookOpen,
@@ -16,8 +17,10 @@ import {
   House,
   Monitor,
   LogOut,
+  Maximize2,
   Menu,
   MessageSquare,
+  Minimize2,
   Plus,
   RefreshCw,
   Search,
@@ -116,8 +119,9 @@ export default function App() {
   const [lastFinish, setLastFinish] = useState<RunState | null>(null);
   const sendLock = useRef(false);
   const [sidebar, setSidebar] = useState(false);
+  const [moduleCollapsed, setModuleCollapsed] = useState(false);
+  const [moduleMaximized, setModuleMaximized] = useState(false);
   const [composerFocused, setComposerFocused] = useState(false);
-  const [greetingKey, setGreetingKey] = useState(0);
   const [prepared, setPrepared] = useState<{ text: string; revision: number }>({
     text: '',
     revision: 0,
@@ -182,8 +186,6 @@ export default function App() {
     if (active[0]) {
       setSelected(active[0].conversation_id);
       job.attach(active[0]);
-    } else {
-      setGreetingKey((value) => value + 1);
     }
   }
   async function select(id: string) {
@@ -223,6 +225,8 @@ export default function App() {
   async function send(text: string) {
     if (!api || job.active || sendLock.current || loading)
       throw new Error('Another local request is already active or the conversation is loading.');
+    setDraftMessage(text);
+    setPage('communication');
     sendLock.current = true;
     setSending(true);
     setError('');
@@ -235,7 +239,6 @@ export default function App() {
         id = session.id;
         setSelected(id);
       }
-      setDraftMessage(text);
       const run = await api.send<RunState>(`/conversations/${id}/runs`, 'POST', {
         content: text,
         request_id: crypto.randomUUID(),
@@ -293,11 +296,11 @@ export default function App() {
     Math.max(appearance.quality === 'low' ? 30 : 5, appearance.telemetryInterval) * 1000;
   const telemetry = useApiData<Telemetry>(api, '/hub/telemetry', {
     interval,
-    enabled: page === 'hub' || page === 'system',
+    enabled: page === 'system',
   });
   const overview = useApiData<Overview>(api, '/hub/overview', {
     interval: 15000,
-    enabled: page === 'hub' || page === 'memory',
+    enabled: page === 'memory',
   });
   useEffect(() => {
     if (telemetry.value) setTelemetryHistory((items) => [...items, telemetry.value!].slice(-30));
@@ -354,6 +357,10 @@ export default function App() {
   });
   const [clock, setClock] = useState(new Date());
   useEffect(() => {
+    setModuleCollapsed(false);
+    setModuleMaximized(false);
+  }, [page]);
+  useEffect(() => {
     const interval = setInterval(() => {
       if (document.visibilityState !== 'hidden') setClock(new Date());
     }, 10000);
@@ -395,18 +402,35 @@ export default function App() {
       onCancel={() => void job.cancel()}
       onNew={() => void newConversation()}
       onPresenceChange={setComposerFocused}
-      compact={page === 'hub'}
+      minimal={page !== 'communication'}
     />
   );
   if (!api) return <Connection onConnect={connect} />;
+  const moduleTitle =
+    page === 'performance' || page === 'intelligence'
+      ? 'Intelligence & Performance'
+      : (navigation.flatMap((group) => group.items).find((item) => item.id === page)?.label ??
+        'Application module');
   return (
-    <div className="hub-shell">
+    <div className="hub-shell orbital-shell">
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <aside className={`hub-rail ${sidebar ? 'open' : ''}`} aria-label="Navigation sidebar">
+      {sidebar && (
+        <button
+          type="button"
+          className="orbital-nav-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setSidebar(false)}
+        />
+      )}
+      <aside
+        className="hub-rail orbital-nav-panel"
+        aria-label="Optional navigation menu"
+        hidden={!sidebar}
+      >
         <div className="hub-logo">VH</div>
-        <nav className="hub-nav" aria-label="Main navigation">
+        <nav className="hub-nav" id="main-navigation" aria-label="Main navigation">
           {navigation.map(({ group, items }) => (
             <div className="hub-nav-group" key={group} role="group" aria-label={group}>
               <span>{group}</span>
@@ -442,7 +466,7 @@ export default function App() {
           <LogOut size={17} />
         </button>
         <button
-          className="icon-button hub-mobile-toggle"
+          className="icon-button orbital-nav-close"
           aria-label="Close navigation"
           onClick={() => setSidebar(false)}
         >
@@ -450,17 +474,19 @@ export default function App() {
         </button>
       </aside>
       <div className="hub-workspace">
-        <header className="hub-topbar">
+        <header className="hub-topbar orbital-topbar">
           <button
-            className="icon-button hub-mobile-toggle"
-            aria-label="Open navigation"
-            onClick={() => setSidebar(true)}
+            className="icon-button orbital-menu-toggle"
+            aria-label={sidebar ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={sidebar}
+            aria-controls="main-navigation"
+            onClick={() => setSidebar((value) => !value)}
           >
             <Menu size={19} />
           </button>
           <div className="hub-brand">
             <strong>VANESSA HUB</strong>
-            <span>PERSONAL INTELLIGENCE & COMMAND CENTER</span>
+            <span>LOCAL INTELLIGENCE ENVIRONMENT</span>
           </div>
           <div className="hub-top-status">
             <InstallApp />
@@ -485,13 +511,6 @@ export default function App() {
                 <RefreshCw size={12} />
               </button>
             </div>
-            <button
-              className="icon-button"
-              aria-label="Open Hub settings"
-              onClick={() => setPage('settings')}
-            >
-              <Settings2 size={17} />
-            </button>
           </div>
         </header>
         {health.error && (
@@ -528,188 +547,275 @@ export default function App() {
             />
           </div>
         )}
-        <main id="main-content" className="hub-content">
+        <main id="main-content" className="hub-content orbital-content">
           {page === 'hub' ? (
             <HubDashboard
-              api={api}
               model={model}
               state={coreState}
               listening={composerFocused}
-              greetingKey={greetingKey}
-              toolName={job.run?.tool_name}
               workflow={job.run?.workflow}
-              completionKey={lastFinish?.id}
               chat={chat}
-              overview={overview.value}
-              telemetry={telemetry.value}
-              telemetryError={telemetry.error}
-              overviewError={overview.error}
-              onRefreshTelemetry={telemetry.refresh}
-              onRefreshOverview={overview.refresh}
-              onNavigate={(value) => setPage(value as Page)}
+              onNavigate={setPage}
             />
-          ) : page === 'communication' ? (
-            <div className="hub-communication">
-              <aside className="hub-sessions" aria-label="Conversation history">
-                <h2>
-                  Our conversations
-                  <button
-                    className="icon-button"
-                    aria-label="Start new conversation"
-                    disabled={job.active || sending}
-                    onClick={() => void newConversation()}
-                  >
-                    <Plus size={15} />
-                  </button>
-                </h2>
-                <label className="search-box">
-                  <Search size={13} />
-                  <input
-                    aria-label="Search conversations"
-                    placeholder="Search our conversations…"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </label>
-                {selected && (
-                  <details className="hub-conversation-actions">
-                    <summary>Conversation actions</summary>
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        void api
-                          .send<Conversation>(`/conversations/${selected}`, 'PUT', {
-                            title: renameTitle,
-                          })
-                          .then(() => {
-                            setRenameTitle('');
-                            void loadSessions(api);
-                          })
-                          .catch(showError);
-                      }}
-                    >
-                      <label>
-                        Conversation title
-                        <input
-                          aria-label="Conversation title"
-                          required
-                          maxLength={200}
-                          value={renameTitle}
-                          onChange={(e) => setRenameTitle(e.target.value)}
-                        />
-                      </label>
-                      <button className="secondary" disabled={job.active || sending}>
-                        Rename conversation
-                      </button>
-                    </form>
-                    <button
-                      className="text-button"
-                      onClick={() =>
-                        void api
-                          .get(`/conversations/${selected}`)
-                          .then((value) => {
-                            const blob = new Blob([JSON.stringify(value, null, 2)], {
-                              type: 'application/json',
-                            });
-                            const url = URL.createObjectURL(blob);
-                            const link = document.createElement('a');
-                            link.href = url;
-                            link.download = `vanessa-conversation-${selected}.json`;
-                            link.click();
-                            setTimeout(() => URL.revokeObjectURL(url), 1000);
-                          })
-                          .catch(showError)
-                      }
-                    >
-                      Export conversation JSON
-                    </button>
-                  </details>
-                )}
-                <div className="session-list">
-                  {sessions.map((session) => (
-                    <button
-                      key={session.id}
-                      className={`session ${session.id === selected ? 'current' : ''}`}
-                      disabled={job.active && session.id !== job.run?.conversation_id}
-                      onClick={() => void select(session.id)}
-                    >
-                      <span>{session.title}</span>
-                      <small>
-                        {new Date(session.updated_at).toLocaleDateString([], {
-                          month: 'short',
-                          day: 'numeric',
-                        })}
-                      </small>
-                    </button>
-                  ))}
-                </div>
-              </aside>
-              {chat}
-            </div>
           ) : (
-            <div className="hub-page">
-              <Suspense fallback={<p role="status">Opening your space…</p>}>
-                {page === 'memory' ? (
-                  <>
-                    <div className="hub-stat-strip" aria-label="Memory statistics">
-                      <span>
-                        Active records{' '}
-                        <strong>{overview.value?.memory.active ?? 'Unavailable'}</strong>
-                      </span>
-                      <span>
-                        Confirmed{' '}
-                        <strong>{overview.value?.memory.confirmed ?? 'Unavailable'}</strong>
-                      </span>
-                      <span>
-                        Review candidates{' '}
-                        <strong>{overview.value?.memory.candidates ?? 'Unavailable'}</strong>
-                      </span>
-                      <button className="text-button" onClick={overview.refresh}>
-                        Refresh memory statistics
-                      </button>
-                    </div>
-                    <MemoryCenter api={api} onConversation={(id) => void select(id)} />
-                  </>
-                ) : page === 'workspace' ? (
-                  <>
-                    <Workspace api={api} active={job.active} recentResults={job.results} />
-                    <WorkspaceReader api={api} active={job.active} onPrepare={prepare} />
-                  </>
-                ) : page === 'projects' || page === 'tasks' ? (
-                  <Organization key={page} api={api} kind={page} onDiscuss={prepare} />
-                ) : page === 'knowledge' ? (
-                  <Knowledge api={api} onDiscuss={prepare} />
-                ) : page === 'system' ? (
-                  <SystemMonitor
-                    value={telemetry.value}
-                    error={telemetry.error}
-                    history={telemetryHistory}
-                    refresh={telemetry.refresh}
-                  />
-                ) : page === 'performance' ? (
-                  <PerformanceCenter
-                    api={api}
-                    active={job.active}
-                    onChanged={() => void modelStatus(api)}
-                  />
-                ) : page === 'intelligence' ? (
-                  <IntelligenceCenter
-                    api={api}
-                    active={job.active}
-                    onModelChanged={() => void modelStatus(api)}
-                  />
-                ) : page === 'tools' ? (
-                  <ActivityCenter api={api} onPrepare={prepare} />
-                ) : (
-                  <Settings
-                    api={api}
-                    model={model}
-                    active={job.active}
-                    onIntelligence={() => setPage('intelligence')}
-                  />
+            <section
+              className={`orbital-module-window${moduleCollapsed ? ' is-collapsed' : ''}${moduleMaximized ? ' is-maximized' : ''}`}
+              aria-labelledby="orbital-module-title"
+            >
+              <header className="orbital-module-header">
+                <button
+                  type="button"
+                  className="orbital-module-return"
+                  onClick={() => setPage('hub')}
+                  aria-label="Return to Hub"
+                  title="Return to Hub"
+                >
+                  <ArrowLeft size={17} />
+                  <span>HUB</span>
+                </button>
+                <div className="orbital-module-heading">
+                  <span className="orbital-module-kicker">CONNECTED SUBSYSTEM</span>
+                  <h1 id="orbital-module-title">{moduleTitle}</h1>
+                </div>
+                {(page === 'intelligence' || page === 'performance') && (
+                  <div className="orbital-module-subnav" aria-label="Intelligence and performance">
+                    <button
+                      type="button"
+                      className={page === 'intelligence' ? 'selected' : ''}
+                      aria-current={page === 'intelligence' ? 'page' : undefined}
+                      onClick={() => setPage('intelligence')}
+                    >
+                      Intelligence
+                    </button>
+                    <button
+                      type="button"
+                      className={page === 'performance' ? 'selected' : ''}
+                      aria-current={page === 'performance' ? 'page' : undefined}
+                      onClick={() => setPage('performance')}
+                    >
+                      Performance
+                    </button>
+                  </div>
                 )}
-              </Suspense>
-            </div>
+                <div
+                  className={`orbital-module-core state-${coreState}`}
+                  aria-label={`Vanessa core ${coreState.replaceAll('_', ' ')}`}
+                >
+                  <span className="orbital-module-core-glyph">V</span>
+                  <span>
+                    <strong>VANESSA CORE</strong>
+                    <small>{coreState.replaceAll('_', ' ')}</small>
+                  </span>
+                </div>
+                <div className="orbital-module-actions">
+                  <button
+                    type="button"
+                    className="icon-button"
+                    onClick={() => setModuleCollapsed((value) => !value)}
+                    aria-label={moduleCollapsed ? 'Expand module' : 'Collapse module'}
+                    title={moduleCollapsed ? 'Expand module' : 'Collapse module'}
+                    aria-expanded={!moduleCollapsed}
+                  >
+                    {moduleCollapsed ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    onClick={() => setModuleMaximized((value) => !value)}
+                    aria-label={
+                      moduleMaximized ? 'Restore module size' : 'Expand module to full screen'
+                    }
+                    title={moduleMaximized ? 'Restore module size' : 'Expand module to full screen'}
+                    aria-pressed={moduleMaximized}
+                  >
+                    {moduleMaximized ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    onClick={() => setPage('hub')}
+                    aria-label="Close module"
+                    title="Close module"
+                  >
+                    <X size={17} />
+                  </button>
+                </div>
+              </header>
+              {!moduleCollapsed && (
+                <div className="orbital-module-content">
+                  {page === 'communication' ? (
+                    <div className="hub-communication">
+                      <aside className="hub-sessions" aria-label="Conversation history">
+                        <h2>
+                          Our conversations
+                          <button
+                            className="icon-button"
+                            aria-label="Start new conversation"
+                            disabled={job.active || sending}
+                            onClick={() => void newConversation()}
+                          >
+                            <Plus size={15} />
+                          </button>
+                        </h2>
+                        <label className="search-box">
+                          <Search size={13} />
+                          <input
+                            aria-label="Search conversations"
+                            placeholder="Search our conversations…"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                          />
+                        </label>
+                        {selected && (
+                          <details className="hub-conversation-actions">
+                            <summary>Conversation actions</summary>
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                void api
+                                  .send<Conversation>(`/conversations/${selected}`, 'PUT', {
+                                    title: renameTitle,
+                                  })
+                                  .then(() => {
+                                    setRenameTitle('');
+                                    void loadSessions(api);
+                                  })
+                                  .catch(showError);
+                              }}
+                            >
+                              <label>
+                                Conversation title
+                                <input
+                                  aria-label="Conversation title"
+                                  required
+                                  maxLength={200}
+                                  value={renameTitle}
+                                  onChange={(e) => setRenameTitle(e.target.value)}
+                                />
+                              </label>
+                              <button className="secondary" disabled={job.active || sending}>
+                                Rename conversation
+                              </button>
+                            </form>
+                            <button
+                              className="text-button"
+                              onClick={() =>
+                                void api
+                                  .get(`/conversations/${selected}`)
+                                  .then((value) => {
+                                    const blob = new Blob([JSON.stringify(value, null, 2)], {
+                                      type: 'application/json',
+                                    });
+                                    const url = URL.createObjectURL(blob);
+                                    const link = document.createElement('a');
+                                    link.href = url;
+                                    link.download = `vanessa-conversation-${selected}.json`;
+                                    link.click();
+                                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                                  })
+                                  .catch(showError)
+                              }
+                            >
+                              Export conversation JSON
+                            </button>
+                          </details>
+                        )}
+                        <div className="session-list">
+                          {sessions.map((session) => (
+                            <button
+                              key={session.id}
+                              className={`session ${session.id === selected ? 'current' : ''}`}
+                              disabled={job.active && session.id !== job.run?.conversation_id}
+                              onClick={() => void select(session.id)}
+                            >
+                              <span>{session.title}</span>
+                              <small>
+                                {new Date(session.updated_at).toLocaleDateString([], {
+                                  month: 'short',
+                                  day: 'numeric',
+                                })}
+                              </small>
+                            </button>
+                          ))}
+                        </div>
+                      </aside>
+                      {chat}
+                    </div>
+                  ) : (
+                    <div className="hub-page">
+                      <Suspense fallback={<p role="status">Opening your space…</p>}>
+                        {page === 'memory' ? (
+                          <>
+                            <div className="hub-stat-strip" aria-label="Memory statistics">
+                              <span>
+                                Active records{' '}
+                                <strong>{overview.value?.memory.active ?? 'Unavailable'}</strong>
+                              </span>
+                              <span>
+                                Confirmed{' '}
+                                <strong>{overview.value?.memory.confirmed ?? 'Unavailable'}</strong>
+                              </span>
+                              <span>
+                                Review candidates{' '}
+                                <strong>
+                                  {overview.value?.memory.candidates ?? 'Unavailable'}
+                                </strong>
+                              </span>
+                              <button className="text-button" onClick={overview.refresh}>
+                                Refresh memory statistics
+                              </button>
+                            </div>
+                            <MemoryCenter api={api} onConversation={(id) => void select(id)} />
+                          </>
+                        ) : page === 'workspace' ? (
+                          <>
+                            <Workspace api={api} active={job.active} recentResults={job.results} />
+                            <WorkspaceReader api={api} active={job.active} onPrepare={prepare} />
+                          </>
+                        ) : page === 'projects' || page === 'tasks' ? (
+                          <Organization key={page} api={api} kind={page} onDiscuss={prepare} />
+                        ) : page === 'knowledge' ? (
+                          <Knowledge api={api} onDiscuss={prepare} />
+                        ) : page === 'system' ? (
+                          <SystemMonitor
+                            value={telemetry.value}
+                            error={telemetry.error}
+                            history={telemetryHistory}
+                            refresh={telemetry.refresh}
+                          />
+                        ) : page === 'performance' ? (
+                          <PerformanceCenter
+                            api={api}
+                            active={job.active}
+                            onChanged={() => void modelStatus(api)}
+                          />
+                        ) : page === 'intelligence' ? (
+                          <IntelligenceCenter
+                            api={api}
+                            active={job.active}
+                            onModelChanged={() => void modelStatus(api)}
+                          />
+                        ) : page === 'tools' ? (
+                          <ActivityCenter api={api} onPrepare={prepare} />
+                        ) : (
+                          <Settings
+                            api={api}
+                            model={model}
+                            active={job.active}
+                            onIntelligence={() => setPage('intelligence')}
+                          />
+                        )}
+                      </Suspense>
+                    </div>
+                  )}
+                </div>
+              )}
+              {page !== 'communication' && (
+                <section className="orbital-communication-dock" aria-label="Quick communication">
+                  {chat}
+                </section>
+              )}
+            </section>
           )}
         </main>
         {sourcePreview && (

@@ -400,55 +400,6 @@ textarea {
   border-color: color-mix(in srgb, var(--aqua) 24%, transparent);
   box-shadow: 0 0 26px color-mix(in srgb, var(--aqua) 10%, transparent);
 }
-.hub-avatar-frame {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 238px;
-  height: 338px;
-  margin: 0;
-  overflow: visible;
-  transform: translate(-50%, -50%);
-}
-.hub-avatar-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 30px color-mix(in srgb, var(--aqua) 27%, transparent));
-}
-.hub-avatar-frame figcaption {
-  position: absolute;
-  bottom: 1px;
-  display: grid;
-  gap: 3px;
-  min-width: 144px;
-  padding: 5px 12px 6px;
-  border: 1px solid color-mix(in srgb, var(--aqua) 28%, transparent);
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--base) 78%, transparent);
-  color: var(--text);
-  text-align: center;
-  backdrop-filter: blur(10px);
-}
-.hub-avatar-frame figcaption span {
-  font:
-    600 9px 'Segoe UI Variable',
-    'Segoe UI',
-    sans-serif;
-  letter-spacing: 1.8px;
-}
-.hub-avatar-frame figcaption small {
-  color: var(--aqua);
-  font:
-    7px 'Cascadia Code',
-    Consolas,
-    monospace;
-  letter-spacing: 1px;
-}
 .hub-feature-node {
   position: absolute;
   z-index: 2;
@@ -1071,20 +1022,6 @@ textarea {
     gap: 8px;
   }
   .hub-orbit-track {
-    display: none;
-  }
-  .hub-avatar-frame {
-    position: relative;
-    top: auto;
-    left: auto;
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: center;
-    width: min(100%, 150px);
-    height: 210px;
-    transform: none;
-  }
-  .hub-avatar-frame figcaption {
     display: none;
   }
   .hub-feature-node {
@@ -1843,82 +1780,6 @@ textarea {
   mask: radial-gradient(circle, transparent 72%, #000 73% 76%, transparent 77%);
   animation: hub-ring-spin 24s linear infinite;
 }
-.hub-hologram {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  display: block;
-  width: min(56%, 250px);
-  height: min(92%, 390px);
-  margin: 0;
-  color: var(--aqua);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.hub-hologram-art {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 0.91;
-  mix-blend-mode: screen;
-}
-.hub-hologram-effects {
-  position: absolute;
-  inset: 5% 11% 15%;
-  overflow: hidden;
-  mask-image: radial-gradient(ellipse at center, #000 34%, transparent 80%);
-}
-.hub-hologram-scanlines {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 3px,
-    color-mix(in srgb, var(--aqua) 11%, transparent) 4px,
-    transparent 5px
-  );
-  opacity: 0.46;
-}
-.hub-hologram-scanbeam {
-  position: absolute;
-  top: -3%;
-  left: 5%;
-  right: 5%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--aqua), transparent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--aqua) 62%, transparent);
-  opacity: 0.72;
-  animation: hub-scan-pass 9s linear infinite;
-  will-change: transform;
-}
-.hub-hologram-particle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #dffcff;
-  box-shadow: 0 0 8px var(--aqua);
-  animation: hub-particle-drift 5s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-.hub-hologram-particle.particle-one {
-  top: 24%;
-  left: 14%;
-}
-.hub-hologram-particle.particle-two {
-  top: 52%;
-  right: 10%;
-  animation-delay: -2s;
-}
-.hub-hologram-particle.particle-three {
-  bottom: 24%;
-  left: 23%;
-  animation-delay: -3.4s;
-}
 .hub-feature-node {
   width: 78px;
   min-height: 54px;
@@ -2159,26 +2020,6 @@ textarea {
 .hub-neural-stage[data-state='success'] .hub-radial-ring {
   border-color: color-mix(in srgb, var(--aqua) 50%, transparent);
 }
-.hub-hologram[data-state='listening'] .hub-hologram-scanbeam {
-  animation-duration: 5s;
-  opacity: 0.92;
-}
-.hub-hologram[data-state='thinking'] .hub-hologram-scanbeam,
-.hub-hologram[data-state='executing_tool'] .hub-hologram-scanbeam {
-  animation-duration: 3.5s;
-}
-.hub-hologram[data-state='responding'] .hub-hologram-art {
-  animation: hub-holo-pulse 2.5s ease-in-out infinite;
-}
-.hub-hologram[data-state='warning'] .hub-hologram-scanbeam {
-  background: linear-gradient(90deg, transparent, #efbd79, transparent);
-}
-.hub-hologram[data-state='offline'] {
-  opacity: 0.58;
-}
-.hub-hologram[data-state='offline'] .hub-hologram-scanbeam {
-  animation-play-state: paused;
-}
 .hub-hud-animation {
   animation-play-state: running;
 }
@@ -2322,10 +2163,6 @@ textarea {
   .hub-radial-field {
     width: min(84%, 310px);
   }
-  .hub-hologram {
-    width: min(58%, 210px);
-    height: 90%;
-  }
   .hub-feature-node {
     width: 66px;
     min-height: 45px;
@@ -2368,76 +2205,13 @@ textarea {
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-hud-animation,
-  .hub-hologram-scanbeam,
-  .hub-hologram-particle,
   .hub-radial-ring.ring-middle,
-  .hub-radial-sweep,
-  .hub-hologram-art {
+  .hub-radial-sweep {
     animation: none !important;
   }
   .hub-feature-node {
     transition: none;
   }
-}
-.hub-hologram-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.hub-hologram-art {
-  z-index: 0;
-  transition:
-    opacity 180ms ease,
-    visibility 180ms ease;
-}
-.hub-hologram[data-renderer='active'] .hub-hologram-art {
-  visibility: hidden;
-  opacity: 0;
-}
-.hub-hologram[data-renderer='active'] .hub-hologram-particle {
-  display: none;
-}
-.hub-hologram[data-avatar-visible='false'] .hub-hologram-art,
-.hub-hologram[data-avatar-visible='false'] .hub-hologram-canvas,
-.hub-hologram[data-avatar-visible='false'] .hub-hologram-effects {
-  visibility: hidden;
-  opacity: 0;
-}
-.hub-hologram[data-hud-effects='false'] .hub-hologram-effects {
-  display: none;
-}
-.hub-hologram-note,
-.hub-render-diagnostics {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  width: max-content;
-  max-width: 220px;
-  transform: translateX(-50%);
-  border: 1px solid color-mix(in srgb, var(--aqua) 24%, var(--line));
-  background: #070d18e8;
-  color: var(--muted);
-  font:
-    7px Consolas,
-    monospace;
-  line-height: 1.4;
-  text-align: center;
-}
-.hub-hologram-note {
-  bottom: 1%;
-  padding: 4px 7px;
-}
-.hub-render-diagnostics {
-  top: -23px;
-  display: flex;
-  gap: 7px;
-  padding: 3px 6px;
-  color: var(--aqua);
-  white-space: nowrap;
 }
 .hub-neural-stage[data-state='greeting'] {
   --orbit-speed: 40s;
@@ -2456,13 +2230,6 @@ textarea {
   color: var(--alert-color);
   border-color: color-mix(in srgb, var(--alert-color) 38%, transparent);
 }
-.hub-hologram[data-state='greeting'] .hub-hologram-art,
-.hub-hologram[data-state='greeting'] .hub-hologram-canvas {
-  filter: brightness(1.12);
-}
-.hub-hologram[data-state='error'] .hub-hologram-scanbeam {
-  background: linear-gradient(90deg, transparent, #ff8595, transparent);
-}
 .hub-current-work {
   margin: 8px 0;
   padding-left: 8px;
@@ -2470,8 +2237,318 @@ textarea {
   color: var(--aqua);
   font-size: 10px;
 }
+.hub-neural-stage {
+  height: clamp(420px, calc(100dvh - 420px), 650px);
+  min-height: 420px;
+  background:
+    radial-gradient(circle at 50% 50%, #0879a01c, transparent 56%),
+    radial-gradient(circle at 50% 50%, #6b5ba111, transparent 73%), #050a13;
+}
+.hub-neural-stage::before {
+  background-size: 24px 24px;
+  opacity: 0.76;
+}
+.hub-feature-orbit {
+  width: min(100%, 620px);
+  max-width: 620px;
+}
+.hub-radial-field {
+  width: min(92%, 46vh, 480px);
+  opacity: clamp(0.35, var(--hud-intensity, 0.72), 1);
+}
+.hub-radial-ring.ring-outer {
+  inset: -2%;
+  border-color: color-mix(in srgb, var(--aqua) 38%, transparent);
+}
+.hub-radial-ring.ring-inner {
+  inset: 20%;
+  border-color: color-mix(in srgb, var(--aqua) 34%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--aqua) 12%, transparent);
+}
+.hub-radial-crosshair {
+  position: absolute;
+  inset: 35%;
+  border: 1px solid color-mix(in srgb, var(--aqua) 22%, transparent);
+  border-radius: 50%;
+}
+.hub-radial-crosshair::before,
+.hub-radial-crosshair::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: color-mix(in srgb, var(--aqua) 22%, transparent);
+  content: '';
+  transform: translate(-50%, -50%);
+}
+.hub-radial-crosshair::before {
+  width: 180%;
+  height: 1px;
+}
+.hub-radial-crosshair::after {
+  width: 1px;
+  height: 180%;
+}
+.hub-system-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(142px, 27%, 184px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--aqua) 64%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #30d9ff23 0 8%, transparent 9% 25%, #11a6dc12 26% 43%, transparent 70%),
+    radial-gradient(circle, #070e19f5 0 57%, #0c1930e6 73%, #060c16e8);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--aqua) 24%, transparent),
+    0 0 70px color-mix(in srgb, var(--aqua) 12%, transparent),
+    inset 0 0 30px color-mix(in srgb, var(--aqua) 18%, transparent);
+  opacity: clamp(0.45, var(--hud-intensity, 0.72), 1);
+  transform: translate(-50%, -50%);
+}
+.hub-core-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--aqua) 44%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.core-orbit-outer {
+  inset: -11%;
+  border-style: dashed;
+  animation: hub-ring-spin 36s linear infinite;
+}
+.core-orbit-inner {
+  inset: 11%;
+  border-color: color-mix(in srgb, var(--lavender) 46%, transparent);
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: hub-ring-spin 18s linear infinite reverse;
+}
+.hub-core-glyph {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  color: #e2fbff;
+  font:
+    300 clamp(38px, 7vw, 52px)/1 'Segoe UI Variable',
+    'Segoe UI',
+    sans-serif;
+  text-shadow:
+    0 0 9px color-mix(in srgb, var(--aqua) 82%, transparent),
+    0 0 28px color-mix(in srgb, var(--aqua) 52%, transparent);
+  transform: translateX(-50%);
+}
+.hub-core-name,
+.hub-core-status,
+.hub-core-caption {
+  position: absolute;
+  left: 50%;
+  width: 84%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.hub-core-name {
+  top: 56%;
+  color: #f0fbff;
+  font:
+    600 10px/1 'Segoe UI Variable',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: 3px;
+  text-shadow: 0 0 9px var(--aqua);
+}
+.hub-core-status {
+  top: 67%;
+  overflow: hidden;
+  color: var(--aqua);
+  font:
+    8px/1.2 Consolas,
+    monospace;
+  letter-spacing: 1.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hub-core-caption {
+  top: 80%;
+  color: var(--muted);
+  font:
+    6px/1.2 Consolas,
+    monospace;
+  letter-spacing: 1.1px;
+}
+.hub-orbiting-node {
+  --orbit-radius: clamp(116px, 18vw, 190px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--orbit-index) * 40deg));
+  animation: hub-function-orbit 90s linear infinite;
+  animation-delay: calc(var(--orbit-index) * -10s);
+}
+.hub-feature-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  box-sizing: border-box;
+  width: 76px;
+  height: 76px;
+  min-height: 76px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border: 1px solid color-mix(in srgb, var(--aqua) 62%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 25%,
+      color-mix(in srgb, var(--aqua) 16%, transparent),
+      transparent 58%
+    ),
+    #06101def;
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--aqua) 18%, transparent),
+    inset 0 0 15px color-mix(in srgb, var(--aqua) 9%, transparent);
+  color: #b7eaff;
+  font:
+    7px/1 'Segoe UI Variable',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.5px;
+  text-align: center;
+  transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-radius)));
+  animation: hub-function-counter-orbit 90s linear infinite;
+  animation-delay: calc(var(--orbit-index) * -10s);
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+.hub-feature-node svg {
+  flex: 0 0 auto;
+  color: var(--aqua);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--aqua) 58%, transparent));
+}
+.hub-feature-node span:not(.hub-feature-signal) {
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hub-feature-signal {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 6px var(--aqua);
+}
+.hub-feature-node:hover,
+.hub-feature-node:focus-visible {
+  z-index: 3;
+  border-color: #bff8ff;
+  color: white;
+  outline: 2px solid color-mix(in srgb, var(--aqua) 45%, transparent);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--aqua) 46%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--aqua) 18%, transparent);
+}
+.hub-feature-orbit:hover .hub-orbiting-node,
+.hub-feature-orbit:focus-within .hub-orbiting-node,
+.hub-feature-orbit:hover .hub-feature-node,
+.hub-feature-orbit:focus-within .hub-feature-node {
+  animation-play-state: paused;
+}
+.hub-neural-stage[data-state='warning'] {
+  --aqua: #ffc477;
+}
+.hub-neural-stage[data-state='error'] {
+  --aqua: #ff8595;
+}
+.hub-neural-stage[data-state='offline'] {
+  --aqua: #9b9bb9;
+}
+.hub-neural-stage[data-state='offline'] .hub-system-core {
+  opacity: 0.55;
+}
+@keyframes hub-function-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hub-function-counter-orbit {
+  to {
+    transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-radius))) rotate(-360deg);
+  }
+}
+[data-intensity='high'] .hub-orbiting-node,
+[data-intensity='high'] .hub-feature-node {
+  animation-duration: 64s;
+}
+[data-intensity='subtle'] .hub-orbiting-node,
+[data-intensity='subtle'] .hub-feature-node,
+[data-quality='low'] .hub-orbiting-node,
+[data-quality='low'] .hub-feature-node {
+  animation-duration: 120s;
+}
+[data-hud-effects='false'] .hub-radial-sweep,
+[data-hud-effects='false'] .hub-radial-ticks,
+[data-hud-effects='false'] .hub-core-orbit {
+  display: none;
+}
+[data-reduced-motion='true'] .hub-orbiting-node,
+[data-reduced-motion='true'] .hub-feature-node,
+[data-reduced-motion='true'] .hub-core-orbit {
+  animation: none !important;
+}
+[data-page-hidden='true'] .hub-feature-node {
+  animation-play-state: paused !important;
+}
+[data-reduced-motion='true'] .hub-orbiting-node {
+  transform: rotate(calc(var(--orbit-index) * 40deg));
+}
+[data-reduced-motion='true'] .hub-feature-node {
+  transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-radius)))
+    rotate(calc(var(--orbit-index) * -40deg));
+}
+@media (max-width: 620px) {
+  .hub-neural-stage {
+    height: 390px;
+    min-height: 390px;
+  }
+  .hub-feature-orbit {
+    width: 100%;
+  }
+  .hub-orbiting-node {
+    --orbit-radius: clamp(100px, 31vw, 130px);
+  }
+  .hub-feature-node {
+    width: 68px;
+    height: 68px;
+    min-height: 68px;
+    gap: 3px;
+    font-size: 6px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hub-hologram-art {
-    transition: none;
+  .hub-orbiting-node,
+  .hub-feature-node,
+  .hub-core-orbit {
+    animation: none !important;
+  }
+  .hub-orbiting-node {
+    transform: rotate(calc(var(--orbit-index) * 40deg));
+  }
+  .hub-feature-node {
+    transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-radius)))
+      rotate(calc(var(--orbit-index) * -40deg));
   }
 }

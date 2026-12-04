@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { defaultAppearance, saveAppearance, useAppearance } from '../appearance';
 import type { Appearance } from '../appearance';
-import { NeuralCore } from './NeuralCore';
 export function HubAppearanceSettings() {
   const value = useAppearance();
   const [error, setError] = useState('');
@@ -16,11 +15,8 @@ export function HubAppearanceSettings() {
   return (
     <section className="panel" aria-label="Hub appearance settings">
       <div className="panel-heading">
-        <h2>Holographic appearance</h2>
+        <h2>HUD appearance</h2>
         <span className="badge">LOCAL PREFERENCES</span>
-      </div>
-      <div className="hub-core-preview">
-        <NeuralCore decorative size="small" />
       </div>
       <div className="button-row">
         <button
@@ -39,7 +35,7 @@ export function HubAppearanceSettings() {
         </button>
       </div>
       <label className="select-row">
-        Rendering quality
+        HUD performance
         <select
           value={value.quality}
           onChange={(e) => change({ quality: e.target.value as Appearance['quality'] })}
@@ -78,26 +74,17 @@ export function HubAppearanceSettings() {
       </label>
       <label className="preference-control">
         <span>
-          <strong>Holographic intensity</strong>
+          <strong>Core glow intensity</strong>
           <small>{Math.round(value.holographicIntensity * 100)}%</small>
         </span>
         <input
-          aria-label="Holographic intensity"
+          aria-label="Core glow intensity"
           type="range"
           min={30}
           max={120}
           step={5}
           value={Math.round(value.holographicIntensity * 100)}
           onChange={(e) => change({ holographicIntensity: Number(e.target.value) / 100 })}
-        />
-      </label>
-      <label className="toggle-row">
-        <span>Show Vanessa’s hologram</span>
-        <input
-          aria-label="Show Vanessa's hologram"
-          type="checkbox"
-          checked={value.avatarVisible}
-          onChange={(e) => change({ avatarVisible: e.target.checked })}
         />
       </label>
       <label className="toggle-row">
@@ -120,26 +107,14 @@ export function HubAppearanceSettings() {
       </label>
       <label className="toggle-row">
         <span>
-          Holographic particles<small>Particle count follows rendering quality.</small>
+          Core particle accents<small>Particle count follows HUD performance.</small>
         </span>
         <input
-          aria-label="Holographic particles"
+          aria-label="Core particle accents"
           type="checkbox"
           checked={value.particles}
           disabled={value.quality === 'low'}
           onChange={(e) => change({ particles: e.target.checked })}
-        />
-      </label>
-      <label className="toggle-row">
-        <span>
-          <strong>Performance diagnostics</strong>
-          <small>Show WebGL status, FPS, and approximate frame time.</small>
-        </span>
-        <input
-          aria-label="Performance diagnostics"
-          type="checkbox"
-          checked={value.performanceDiagnostics}
-          onChange={(e) => change({ performanceDiagnostics: e.target.checked })}
         />
       </label>
       <label className="select-row">
@@ -186,9 +161,9 @@ export function HubAppearanceSettings() {
         </p>
       )}
       <p className="field-help">
-        Rendering stays local. Low-resource mode reduces frame rate and particles and uses at least
-        30-second telemetry polling. System reduced-motion settings are always respected. Visual
-        activity never invokes the model.
+        HUD effects stay local. Low-resource mode reduces visual motion and uses at least 30-second
+        telemetry polling. System reduced-motion settings are always respected. Visual activity
+        never invokes the model.
       </p>
     </section>
   );

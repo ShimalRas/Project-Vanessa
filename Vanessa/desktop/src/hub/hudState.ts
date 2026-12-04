@@ -1,49 +1,54 @@
 import type { CoreState } from './neuralState';
 
-export const hologramStates = [
+export const hudStates = [
   'idle',
   'greeting',
   'listening',
   'preparing',
   'thinking',
+  'memory_retrieval',
   'responding',
   'working',
   'executing_tool',
+  'awaiting_approval',
   'success',
   'warning',
   'error',
   'offline',
 ] as const;
 
-export type HologramState = (typeof hologramStates)[number];
+export type HudState = (typeof hudStates)[number];
 
-export const hologramStateLabels: Record<HologramState, string> = {
+export const hudStateLabels: Record<HudState, string> = {
   idle: 'IDLE',
   greeting: 'GREETING',
   listening: 'LISTENING',
   preparing: 'PREPARING',
   thinking: 'THINKING',
+  memory_retrieval: 'MEMORY RETRIEVAL',
   responding: 'RESPONDING',
   working: 'WORKING',
   executing_tool: 'EXECUTING TOOL',
+  awaiting_approval: 'AWAITING APPROVAL',
   success: 'SUCCESS',
   warning: 'WARNING',
   error: 'ERROR',
   offline: 'OFFLINE',
 };
 
-export function hologramStateForCore(
+export function hudStateForCore(
   state: CoreState,
   listening: boolean,
   workflowActive: boolean,
-): HologramState {
+): HudState {
   if (state === 'offline') return 'offline';
   if (state === 'error') return 'error';
-  if (state === 'warning' || state === 'awaiting_approval') return 'warning';
+  if (state === 'warning') return 'warning';
+  if (state === 'awaiting_approval') return 'awaiting_approval';
   if (state === 'task_completed') return 'success';
   if (state === 'tool_running') return 'executing_tool';
   if (state === 'responding') return 'responding';
-  if (state === 'memory_retrieval') return 'working';
+  if (state === 'memory_retrieval') return 'memory_retrieval';
   if (state === 'thinking') return workflowActive ? 'working' : 'thinking';
   if (state === 'initializing') return workflowActive ? 'working' : 'preparing';
   if (state === 'standby' && listening) return 'listening';

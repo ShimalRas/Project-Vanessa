@@ -4,8 +4,8 @@ import App from '../App';
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('Main navigation', () => {
-  it('groups destinations and marks the active page for assistive technology', async () => {
+describe('Orbital application shell', () => {
+  it('keeps the home stage primary and opens real modules in an expandable workspace', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: RequestInfo | URL) => {
@@ -23,17 +23,6 @@ describe('Main navigation', () => {
             automatic_fallback: false,
             detail: 'Offline',
           };
-        if (pathname === '/hub/overview')
-          body = {
-            projects: 0,
-            tasks: 0,
-            outstanding_tasks: 0,
-            documents: 0,
-            conversations: 0,
-            memory: { active: 0, confirmed: 0, candidates: 0, deleted: 0, by_category: {} },
-            activity: [],
-          };
-        if (pathname === '/hub/telemetry') body = null;
         if (pathname.startsWith('/hub/projects') || pathname.startsWith('/hub/tasks')) body = [];
         return {
           ok: true,
@@ -45,30 +34,52 @@ describe('Main navigation', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('img', { name: 'Vanessa as a translucent holographic AI projection' }),
+      screen.getByRole('img', { name: /Vanessa local intelligence core/ }),
     ).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Application token'), {
       target: { value: 'test-token-that-is-long-enough-123' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Come on in' }));
 
-    const navigation = await screen.findByRole('navigation', { name: 'Main navigation' });
-    expect(within(navigation).getByText('Start')).toBeInTheDocument();
-    expect(within(navigation).getByRole('group', { name: 'Work' })).toBeInTheDocument();
-    expect(within(navigation).getByRole('group', { name: 'Knowledge' })).toBeInTheDocument();
-    expect(within(navigation).getByText('System')).toBeInTheDocument();
-    expect(within(navigation).getByRole('button', { name: 'Hub' })).toHaveAttribute(
-      'aria-current',
-      'page',
+    const orbit = await screen.findByRole('navigation', { name: 'Orbital subsystems' });
+    expect(within(orbit).getAllByRole('button')).toHaveLength(10);
+    expect(screen.getByRole('textbox', { name: 'Message Vanessa' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Main navigation' })).not.toBeInTheDocument();
+    expect(screen.queryByText('System telemetry')).not.toBeInTheDocument();
+
+    fireEvent.click(within(orbit).getByRole('button', { name: 'Open Projects' }));
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Return to Hub' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Collapse module' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
     );
 
-    fireEvent.click(within(navigation).getByRole('button', { name: 'Projects' }));
-    expect(within(navigation).getByRole('button', { name: 'Projects' })).toHaveAttribute(
-      'aria-current',
-      'page',
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse module' }));
+    expect(screen.getByRole('button', { name: 'Expand module' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
     );
-    expect(within(navigation).getByRole('button', { name: 'Hub' })).not.toHaveAttribute(
-      'aria-current',
+    fireEvent.click(screen.getByRole('button', { name: 'Expand module to full screen' }));
+    expect(screen.getByRole('button', { name: 'Restore module size' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
     );
+    fireEvent.click(screen.getByRole('button', { name: 'Return to Hub' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    const navigation = await screen.findByRole('navigation', { name: 'Main navigation' });
+    expect(within(navigation).getByRole('group', { name: 'Work' })).toBeInTheDocument();
+    expect(within(navigation).getByRole('group', { name: 'Knowledge' })).toBeInTheDocument();
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Performance' }));
+    expect(
+      await screen.findByRole('heading', { name: 'Intelligence & Performance' }),
+    ).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Close module' }));
+    expect(screen.getByRole('navigation', { name: 'Orbital subsystems' })).toBeInTheDocument();
   });
 });

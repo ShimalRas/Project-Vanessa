@@ -27,6 +27,16 @@ terminal prints a random local **application token**. This is not a paid API key
 Paste it into the connection form. It is not written to launcher status/log files,
 URLs, localStorage, IndexedDB or service-worker caches. A configured
 `VANESSA_API_TOKEN` is reused if present. Reconnect after reloading the app.
+For easier entry, append `-CopyToken` to `start-hub.ps1`; the launcher copies the
+same token to the clipboard only after both services pass readiness checks. Paste
+it into the connection form. Clipboard history or sync may retain it, so this is
+opt-in; the token is still not written to a file. This applies when starting a new
+Hub instance. If the launcher reuses an existing instance, its token cannot be
+recovered; use the original terminal or stop it before starting a new instance.
+
+If startup reports that `vanessa` is missing from `.venv`, run
+`powershell -NoProfile -File .\scripts\setup.ps1` once. It installs the project
+into the existing local Python environment and checks the configured local model.
 
 Keep the supervisor terminal open. Ctrl+C shuts down only its frontend/backend
 and any Ollama child it started; pre-existing Ollama and browser windows remain.
@@ -44,6 +54,8 @@ powershell -NoProfile -File .\scripts\start-hub.ps1 -NoOpen
 powershell -NoProfile -File .\scripts\start-hub.ps1 -AppWindow
 # Diagnose configured local Ollama and service listeners
 powershell -NoProfile -File .\scripts\start-hub.ps1 -CheckOnly
+# Copy the newly generated token to the clipboard after startup succeeds
+powershell -NoProfile -File .\scripts\start-hub.ps1 -CopyToken
 ```
 
 `-CheckOnly` checks authenticated backend health when `VANESSA_API_TOKEN` is supplied.
@@ -93,19 +105,17 @@ an organizational browser policy.
   needs two samples. Missing sensors are unavailable; CPU temperature is currently
   unsupported. Polling is configurable and pauses while hidden; history is 30
   samples. Low-resource mode disables core motion and polls at least every 30 s.
-- **Holographic appearance:** the Hub renders an original procedural 3D bust through
-  local Three.js/WebGL, using a local SVG if WebGL is unavailable or its context is
-  lost. No model is downloaded or loaded from a remote origin. The procedural bust
-  is the current fallback model, not a rigged, artist-authored character; the
-  renderer accepts an optional same-origin GLB through `HologramFigure.modelUrl`.
-  State changes come from the actual local run lifecycle, approval state, composer
-  focus, workflow events and model connectivity. Input focus is explicitly not
-  microphone listening. Settings persist in the existing `vanessa-appearance`
-  browser preference and control quality, visibility, holographic intensity,
-  particle density, motion, HUD scanning and optional WebGL/FPS/frame-time
-  diagnostics. High/Balanced/Low profiles cap pixel ratio, frame rate and particles;
-  animation pauses when the page is hidden or the projection is off-screen, and
-  reduced-motion renders only on state changes.
+- **Orbiting intelligence HUD:** an abstract cyan/lavender system core anchors
+  orbiting shortcuts for communication, projects, tasks, memory, knowledge,
+  workspace, system telemetry, intelligence and tools. The interface contains no
+  character avatar, WebGL renderer, bundled 3D model or remote rendering service.
+  State colors and labels use the actual local run lifecycle, approval state,
+  composer focus, workflow events and model connectivity. Input focus is explicitly
+  not microphone listening. Settings persist in the existing `vanessa-appearance`
+  browser preference and control visual quality, particle accents, motion, core
+  glow, HUD scanning and telemetry refresh. Low-resource mode reduces visual
+  motion and polls telemetry at least every 30 seconds; system reduced-motion
+  settings are always respected.
 - **Intelligence:** verified installed local model selection without downloads,
   persisted model preference, actual context settings, request status/latency,
   Ollama-reported token counts and generation speed where reported. Context length
@@ -173,7 +183,6 @@ requires free ports 1420/8765, and never targets the real user database. Native
 compilation commands in the active helper are disabled. Native source and reports
 remain reference material, not the next milestone gate. Optional Mini Core/PiP,
 voice, reminders and unrestricted automation are not implemented in this release.
-
 
 ## v0.7.1 Performance Center
 

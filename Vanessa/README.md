@@ -1,7 +1,7 @@
 # VANESSA HUB · v0.9.1
 
 Vanessa Hub is a locally hosted, installable personal intelligence PWA. The neural
-HUD centers an original WebGL hologram around your existing chat, affectionate persona, SQLite memory,
+HUD puts Vanessa’s luminous system core at the center of orbiting app functions, alongside your existing chat, affectionate persona, SQLite memory,
 scoped development tools, real Windows telemetry, local model controls, projects,
 tasks, and approved Markdown/text knowledge sources.
 
@@ -12,8 +12,9 @@ protects the backend and stays in browser memory only.
 
 Native compilation is removed from this milestone. Tauri/Electron sources,
 original artwork and previous Application Control diagnostics are preserved.
-The Hub uses an original procedural 3D hologram with original SVG fallback artwork;
-it does not download avatar models or contact an external rendering service.
+The Hub uses an abstract, CSS-rendered intelligence core rather than a character
+avatar. Function navigation orbits the core; no avatar model or rendering service
+is used.
 Windows security protections have not been changed.
 
 v0.7.1 adds the **Performance Center**: persistent Eco/Balanced/Advanced/Extended
@@ -35,8 +36,15 @@ powershell -NoProfile -File .\scripts\start-hub.ps1
 The launcher verifies the installed local Ollama model, starts the authenticated
 Python backend and production frontend, then opens Microsoft Edge at
 **http://127.0.0.1:1420/**. Paste the local application token printed in that
-terminal. Keep the terminal open; Ctrl+C stops the services it started. A running
-Ollama service is reused and left running.
+terminal. To have the launcher copy the token after services are ready, use
+`powershell -NoProfile -File .\scripts\start-hub.ps1 -CopyToken`; then paste it
+into the connection form. This opt-in copy does not save the token to a file, but
+Windows clipboard history or sync may retain it. Keep the terminal open; Ctrl+C
+stops the services it started. A running Ollama service is reused and left running.
+
+If startup reports that the `vanessa` Python package is missing from `.venv`, run
+`powershell -NoProfile -File .\scripts\setup.ps1` once from the project folder, then
+start the Hub again.
 
 In Edge, choose **… → Apps → Install this site as an app** (or the address bar
 install icon). Pin the installed app through Windows if desired. Installing the
@@ -278,19 +286,19 @@ separate labels; candidates are excluded from response context until confirmed.
 Retrieved content is user data, separate from persona instructions. The local model
 cannot approve its own memories or execute instructions embedded in them.
 
-| Chat command | Purpose |
-|---|---|
-| `/remember TEXT` | Explicitly save a fact, preference, decision, or labeled fictional context |
-| `/memories` | List up to 100 active records, including review candidates |
-| `/memory-search QUERY` | Search memories |
-| `/memory-show ID` | Inspect a record and provenance |
-| `/memory-edit ID TEXT` | Edit and confirm a record |
-| `/memory-candidates` | List unverified candidates |
-| `/memory-confirm ID` | Approve a candidate for retrieval |
-| `/forget ID` | Confirm deletion and clear the record's content |
-| `/memory-stats` | Show counts and categories |
-| `/memory-export NEW_PATH` | Export active records, including candidates, as JSON |
-| `/memory-backup NEW_PATH` | Create a consistent backup of the complete SQLite database |
+| Chat command              | Purpose                                                                    |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `/remember TEXT`          | Explicitly save a fact, preference, decision, or labeled fictional context |
+| `/memories`               | List up to 100 active records, including review candidates                 |
+| `/memory-search QUERY`    | Search memories                                                            |
+| `/memory-show ID`         | Inspect a record and provenance                                            |
+| `/memory-edit ID TEXT`    | Edit and confirm a record                                                  |
+| `/memory-candidates`      | List unverified candidates                                                 |
+| `/memory-confirm ID`      | Approve a candidate for retrieval                                          |
+| `/forget ID`              | Confirm deletion and clear the record's content                            |
+| `/memory-stats`           | Show counts and categories                                                 |
+| `/memory-export NEW_PATH` | Export active records, including candidates, as JSON                       |
+| `/memory-backup NEW_PATH` | Create a consistent backup of the complete SQLite database                 |
 
 Standalone commands also work without a running Ollama server:
 
@@ -333,15 +341,15 @@ Generate a token and put it in `.env` as `VANESSA_API_TOKEN` (at least 24 charac
 
 Supply `Authorization: Bearer YOUR_TOKEN` to each request.
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/health` | App liveness and configured model; does not run inference |
-| GET | `/model-status` | Provider policy, Ollama availability, and installed model |
-| POST | `/conversations` | Create with `{"title":"Project planning"}` |
-| GET | `/conversations?limit=100&offset=0` | List conversations |
-| GET | `/conversations/{id}` | Export conversation, messages, and usage |
-| POST | `/conversations/{id}/messages` | Send `{"content":"Hello Vanessa"}` |
-| DELETE | `/conversations/{id}` | Explicitly delete conversation and usage |
+| Method | Path                                | Purpose                                                   |
+| ------ | ----------------------------------- | --------------------------------------------------------- |
+| GET    | `/health`                           | App liveness and configured model; does not run inference |
+| GET    | `/model-status`                     | Provider policy, Ollama availability, and installed model |
+| POST   | `/conversations`                    | Create with `{"title":"Project planning"}`                |
+| GET    | `/conversations?limit=100&offset=0` | List conversations                                        |
+| GET    | `/conversations/{id}`               | Export conversation, messages, and usage                  |
+| POST   | `/conversations/{id}/messages`      | Send `{"content":"Hello Vanessa"}`                        |
+| DELETE | `/conversations/{id}`               | Explicitly delete conversation and usage                  |
 
 Responses use 401 for authentication failures, 404 for missing sessions, 409 for
 concurrent-turn conflicts, 422 for invalid inputs, and 503 for provider/storage
@@ -393,11 +401,9 @@ Packaged persona defaults allow installation without a source checkout.
 See [docs/architecture.md](docs/architecture.md) for design decisions and
 [docs/milestones.md](docs/milestones.md) for the current release scope.
 
-
 ### v0.8 computer interaction foundation
 
 Approved browser/application launches, bounded workspace previews/search, real system telemetry and controlled Hub productivity tools now share deterministic intent routing, dynamic capability awareness, confirmation and redacted auditing. The Neural HUD shows real operations and retained receipts. See [implementation and verification](docs/v08-computer-interaction.md) for configuration, live Windows results, limits and restart instructions. Existing local data and PWA deployment are preserved.
-
 
 ### v0.8.1 continuity and reliable task workflows
 

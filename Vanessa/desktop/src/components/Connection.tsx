@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowRight, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { Api, API_URL } from '../api';
-import vanessaHologram from '../assets/avatars/vanessa-hologram.svg';
 
 export function Connection({ onConnect }: { onConnect: (api: Api) => Promise<void> }) {
   const [token, setToken] = useState('');
@@ -25,10 +24,15 @@ export function Connection({ onConnect }: { onConnect: (api: Api) => Promise<voi
     <main className="connection-screen">
       <div className="connection-art">
         <span className="eyebrow">VANESSA HUB · PERSONAL INTELLIGENCE</span>
-        <figure className="connection-avatar">
-          <img src={vanessaHologram} alt="Vanessa as a translucent holographic AI projection" />
-          <figcaption>LOCAL · PRIVATE · HERE WITH YOU</figcaption>
-        </figure>
+        <div className="connection-core" role="img" aria-label="Vanessa local intelligence core">
+          <span className="connection-core-ring core-ring-outer" aria-hidden="true" />
+          <span className="connection-core-ring core-ring-inner" aria-hidden="true" />
+          <span className="connection-core-glyph" aria-hidden="true">
+            V
+          </span>
+          <span className="connection-core-name">VANESSA</span>
+          <span className="connection-core-label">LOCAL INTELLIGENCE</span>
+        </div>
         <h1>
           Your intelligence,
           <br />
@@ -64,7 +68,7 @@ export function Connection({ onConnect }: { onConnect: (api: Api) => Promise<voi
             spellCheck={false}
             value={token}
             onChange={(event) => setToken(event.target.value)}
-            placeholder="Paste the token from your backend terminal"
+            placeholder="Paste the token from PowerShell or clipboard"
             required
             minLength={24}
           />

@@ -314,7 +314,7 @@ def main():
             (project / ".tmp/hub-service-status.json").write_text(
                 json.dumps(status, indent=2), encoding="utf-8"
             )
-            print("VANESSA HUB — http://127.0.0.1:1420/", flush=True)
+            print("VANESSA HUB - http://127.0.0.1:1420/", flush=True)
             print(
                 "LOCAL-ONLY | Ollama "
                 + settings.model
@@ -335,7 +335,7 @@ def main():
             )
             print(
                 (
-                    "Install using Edge → Apps → Install this site as an app. Keep this "
+                    "Install using Edge > Apps > Install this site as an app. Keep this "
                     "terminal open. Ctrl+C stops only services started here."
                 ),
                 flush=True,
@@ -349,7 +349,7 @@ def main():
                 "will shut down."
             )
         except KeyboardInterrupt:
-            print("Stopping Vanessa Hub services…", flush=True)
+            print("Stopping Vanessa Hub services...", flush=True)
             return 0
         except (RuntimeError, ProviderError, OSError) as exc:
             print(str(exc), file=sys.stderr)
